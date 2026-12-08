@@ -2510,6 +2510,16 @@
     "notes": "Facilities & Activities sub-page, linked from the Department of Management page, not in main nav menu."
   },
   {
+    "id": "3-academics-department-of-management-events-and-activities",
+    "section": "3. Academics",
+    "page": "Department of Management",
+    "sub_link": "Events and Activities",
+    "url": "",
+    "path": "/academics/department-of-management/events-and-activities",
+    "verification": "Needs URL verification",
+    "notes": "Facilities & Activities sub-page, linked from the Department of Management page, not in main nav menu."
+  },
+  {
     "id": "3-academics-department-of-management-newsletter",
     "section": "3. Academics",
     "page": "Department of Management",

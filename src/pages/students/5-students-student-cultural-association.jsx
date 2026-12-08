@@ -1,8 +1,10 @@
 import TabbedContentPage from '../../components/TabbedContentPage';
 import ImageCarousel from '../../components/ImageCarousel';
 import CentreVisionMission from '../../components/CentreVisionMission';
+import { CampusGalleryGrid } from '../../components/CampusShowcase';
 import { UsersIcon, CompassIcon, AwardIcon } from '../../components/icons';
 import scaBanner from '../../assets/images/5-students-student-cultural-association/sca-banner.png';
+import { CAMPUS_HERO_IMAGES } from '../../data/campusSpaces';
 import aaghaz1 from '../../assets/images/gallery/aaghaz-2026/1.jpg';
 import aaghaz2 from '../../assets/images/gallery/aaghaz-2026/2.jpg';
 import aaghaz3 from '../../assets/images/gallery/aaghaz-2026/3.jpg';
@@ -159,6 +161,27 @@ const WINGS = [
   },
 ];
 
+const SCA_VENUES = [
+  {
+    id: 'sca-studio',
+    title: 'SCA Music & Rehearsal Studio',
+    tag: 'Practice Studio',
+    image: CAMPUS_HERO_IMAGES.scaRoom,
+  },
+  {
+    id: 'sca-chavara',
+    title: 'Chavara Hall Auditorium',
+    tag: 'Main Stage',
+    image: CAMPUS_HERO_IMAGES.chavaraHall,
+  },
+  {
+    id: 'sca-open-stage',
+    title: 'Open-Air Stage & Courtyard',
+    tag: 'Outdoor Plaza',
+    image: CAMPUS_HERO_IMAGES.openStage,
+  },
+];
+
 function HomeTab() {
   return (
     <>
@@ -199,6 +222,11 @@ function HomeTab() {
             <p className="mt-2 text-sm text-cc-text-muted-light">{pillar.description}</p>
           </div>
         ))}
+      </div>
+
+      <h2 className="mt-14">Cultural Venues &amp; Studios</h2>
+      <div className="mt-6">
+        <CampusGalleryGrid items={SCA_VENUES} variant="bento" />
       </div>
     </>
   );

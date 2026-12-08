@@ -1,6 +1,8 @@
 import PageHeader from '../../components/PageHeader';
 import Seo from '../../components/Seo';
+import { CampusFeaturedFrame } from '../../components/CampusShowcase';
 import { MapPinIcon, PhoneIcon, EnvelopeIcon, GlobeIcon } from '../../components/icons';
+import { CAMPUS_HERO_IMAGES } from '../../data/campusSpaces';
 
 const CONTACT_DETAILS = [
   {
@@ -76,6 +78,35 @@ export default function ContactUs() {
               physically healthy and socially responsible, individuals who are open to grow and
               champion the cause of justice, love, truth and peace.
             </p>
+          </div>
+        </div>
+
+        <div className="mt-10 grid gap-8 rounded-2xl border border-cc-gray-200 bg-cc-bg-surface p-6 shadow-cc-sm sm:p-8 lg:grid-cols-[1.15fr_1fr] lg:items-center">
+          <CampusFeaturedFrame
+            image={CAMPUS_HERO_IMAGES.courtyardBuilding}
+            title="Christ College, Pune"
+            tag="Campus Courtyard"
+            alt="Entrance facade of Christ College, Pune"
+          />
+          <div className="lg:pl-2">
+            <span className="inline-block rounded-cc-pill bg-cc-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-cc-primary">
+              Visit Campus
+            </span>
+            <h3 className="mt-3 text-lg font-bold text-cc-text-heading">Christ College, Pune</h3>
+            <p className="mt-2 text-sm leading-relaxed text-cc-text-muted-light">
+              Located off Nagar Road near Ramwadi, our green urban campus welcomes prospective students,
+              parents, alumni, and academic visitors during office hours.
+            </p>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <a
+                href="https://www.rangoli360.com/christ%20college%20pune/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-cc-pill bg-cc-primary px-5 py-2 text-xs font-semibold uppercase tracking-wide text-white transition-colors hover:bg-cc-primary-dark"
+              >
+                Take Virtual Campus Tour &rarr;
+              </a>
+            </div>
           </div>
         </div>
       </section>

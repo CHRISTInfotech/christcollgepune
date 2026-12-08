@@ -1,5 +1,6 @@
 import TabbedContentPage from '../../components/TabbedContentPage';
 import PdfViewer from '../../components/PdfViewer';
+import { CampusGalleryGrid } from '../../components/CampusShowcase';
 import { UsersIcon, AwardIcon, CompassIcon, BookIcon, BuildingIcon, EnvelopeIcon } from '../../components/icons';
 import athleticsBanner from '../../assets/images/5-students-physical-education/athletics-banner.png';
 import dinupChandran from '../../assets/images/2-about-us-faculty/dinup-chandran.png';
@@ -8,6 +9,7 @@ import basketballCourts from '../../assets/studentlife/sports/basketball.png';
 import cricketGround from '../../assets/studentlife/sports/cricket.png';
 import footballGround from '../../assets/studentlife/sports/football.jpg';
 import achievementsPdf from '../../assets/studentlife/sports/Achievements-Overview (2)_compressed.pdf';
+import { CAMPUS_HERO_IMAGES } from '../../data/campusSpaces';
 
 const PILLARS = [
   {
@@ -69,9 +71,12 @@ const ACTIVITIES = [
 ];
 
 const FACILITIES = [
-  { name: 'Basketball Courts', photo: basketballCourts },
-  { name: 'Cricket Ground', photo: cricketGround },
-  { name: 'Football Ground', photo: footballGround },
+  { id: 'sports-basketball', title: 'Basketball Courts', tag: 'Court Sports', image: basketballCourts },
+  { id: 'sports-cricket', title: 'Cricket Ground', tag: 'Pitch & Match', image: cricketGround },
+  { id: 'sports-football', title: 'Football Ground', tag: 'Varsity Turf', image: footballGround },
+  { id: 'sports-volleyball', title: 'Volleyball Court', tag: 'Team Sports', image: CAMPUS_HERO_IMAGES.volleyballCourt },
+  { id: 'sports-nets', title: 'Cricket Practice Nets', tag: 'Training Nets', image: CAMPUS_HERO_IMAGES.cricketNets },
+  { id: 'sports-field', title: 'Turf & Athletic Field', tag: 'Outdoor Field', image: CAMPUS_HERO_IMAGES.footballGround },
 ];
 
 const TEAM_ACHIEVEMENTS = [
@@ -221,13 +226,8 @@ function SportsFacilitiesTab() {
   return (
     <div>
       <h2>Sports Facilities</h2>
-      <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {FACILITIES.map((facility) => (
-          <div key={facility.name} className="overflow-hidden rounded-cc-lg border border-cc-gray-200 bg-cc-bg-surface shadow-cc-sm">
-            <img src={facility.photo} alt={facility.name} className="aspect-[4/3] w-full object-cover" />
-            <p className="p-4 text-center font-semibold text-cc-text-heading">{facility.name}</p>
-          </div>
-        ))}
+      <div className="mt-6">
+        <CampusGalleryGrid items={FACILITIES} variant="grid" />
       </div>
     </div>
   );

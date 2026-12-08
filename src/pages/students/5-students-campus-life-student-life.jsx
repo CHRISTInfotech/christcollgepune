@@ -1,12 +1,11 @@
+import { Link } from 'react-router-dom';
 import TabbedContentPage from '../../components/TabbedContentPage';
+import { CampusGalleryGrid } from '../../components/CampusShowcase';
 import { UsersIcon, CompassIcon, AwardIcon, BuildingIcon } from '../../components/icons';
 import campusLifeBanner from '../../assets/home/campusLife_20260716095700.jpg';
-import cafeteriaImg from '../../assets/home/CampusFacilitiesRecreationalAreas.jpg';
 import libraryImg from '../../assets/home/CampusFacilitiesLibrary.jpg';
-import sportsImg from '../../assets/home/CampusFacilitiesPlayground.jpg';
 import labsImg from '../../assets/home/CampusFacilitiesLab.jpg';
-import healthImg from '../../assets/home/CampusFacilitiesHealthandWlniness.jpg';
-import itImg from '../../assets/home/CampusFacilitiesITService.png';
+import { CAMPUS_HERO_IMAGES } from '../../data/campusSpaces';
 
 const PILLARS = [
   {
@@ -38,38 +37,59 @@ const CAMPUS_SPACES = [
     tag: 'Academic Hub',
   },
   {
-    title: 'State-of-the-Art IT & Science Laboratories',
+    title: 'Computer & Science Laboratories',
     description:
       'Equipped with advanced computing hardware, high-speed campus network, and scientific instrumentation for hands-on experimentation and research.',
     image: labsImg,
     tag: 'Practical Learning',
   },
   {
-    title: 'Sports Grounds & Fitness Facilities',
+    title: 'Smart Classrooms & Seminar Halls',
     description:
-      'Extensive sports infrastructure supporting basketball, football, volleyball, cricket, badminton, and indoor games for holistic physical fitness.',
-    image: sportsImg,
+      'Tiered ICT-enabled smart classrooms, acoustic seminar halls, and Chavara Hall auditorium built for interactive lectures and conferences.',
+    image: CAMPUS_HERO_IMAGES.smartRoom,
+    tag: 'Smart Learning',
+  },
+  {
+    title: 'Campus Canteen & Dining Pavilion',
+    description:
+      'Bright open-air dining pavilion surrounded by greenery and modern seating, offering nutritious snacks and meals throughout campus hours.',
+    image: CAMPUS_HERO_IMAGES.canteen,
+    tag: 'Dining & Hangout',
+  },
+  {
+    title: 'Student Activity Hall & Commons',
+    description:
+      'Colourful indoor student lounge and Trinity Cafe outdoor seating alcoves designed for collaborative projects, relaxation, and campus fellowship.',
+    image: CAMPUS_HERO_IMAGES.activityArea,
+    tag: 'Student Lounge',
+  },
+  {
+    title: 'Open Stage & SCA Cultural Studio',
+    description:
+      'Open-air amphitheatre stage and dedicated SCA music rehearsal studio where students prepare for Chrysalis, Aaghaz, and cultural showcases.',
+    image: CAMPUS_HERO_IMAGES.openStage,
+    tag: 'Arts & Culture',
+  },
+  {
+    title: 'Birds Park & Landscaped Lawns',
+    description:
+      'Tree-shaded Birds Park courtyard and manicured green campus grounds providing tranquil open-air spaces across the campus.',
+    image: CAMPUS_HERO_IMAGES.birdsPark,
+    tag: 'Green Campus',
+  },
+  {
+    title: 'Sports Grounds & Outdoor Courts',
+    description:
+      'Full-scale football turf, basketball and volleyball courts, and enclosed cricket practice nets supporting inter-collegiate championships.',
+    image: CAMPUS_HERO_IMAGES.footballGround,
     tag: 'Athletics & Recreation',
   },
   {
-    title: 'Recreational Pavilions & Green Spaces',
+    title: 'High-Tech IT Control & Network Hub',
     description:
-      'Shaded groves, open-air seating alcoves, and amphitheatre spaces where students collaborate, socialize, and conduct artistic rehearsals.',
-    image: cafeteriaImg,
-    tag: 'Social Life',
-  },
-  {
-    title: 'Health, Wellness & Counselling Centre',
-    description:
-      'Dedicated on-campus mental health support, emotional counselling, first-aid medical response, and regular wellness workshops.',
-    image: healthImg,
-    tag: 'Well-being',
-  },
-  {
-    title: 'High-Tech Digital Campus & IT Network',
-    description:
-      'Campus-wide Wi-Fi connectivity, smart classrooms, Orbis ERP integration, and seamless digital access for students and faculty.',
-    image: itImg,
+      'Campus-wide Wi-Fi infrastructure, Orbis ERP services, live streaming systems, and dedicated IT support operations.',
+    image: CAMPUS_HERO_IMAGES.itCentre,
     tag: 'Digital Infrastructure',
   },
 ];
@@ -142,37 +162,24 @@ function OverviewTab() {
 function FacilitiesTab() {
   return (
     <div>
-      <div className="max-w-3xl">
-        <h2>Campus Infrastructure &amp; Spaces</h2>
-        <p className="mt-4 text-cc-text-body">
-          Our purpose-built campus provides students with state-of-the-art facilities designed to enrich
-          both their academic journey and their everyday campus experience.
-        </p>
+      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div className="max-w-3xl">
+          <h2>Campus Infrastructure &amp; Spaces</h2>
+          <p className="mt-4 text-cc-text-body">
+            Our purpose-built campus provides students with state-of-the-art facilities designed to enrich
+            both their academic journey and their everyday campus experience.
+          </p>
+        </div>
+        <Link
+          to="/campus-life/campus"
+          className="inline-flex shrink-0 items-center gap-2 rounded-cc-pill bg-cc-primary px-5 py-2.5 text-xs font-semibold uppercase tracking-wide text-white transition-colors hover:bg-cc-primary-dark"
+        >
+          View All Campus Spaces &rarr;
+        </Link>
       </div>
 
-      <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {CAMPUS_SPACES.map((space) => (
-          <div
-            key={space.title}
-            className="overflow-hidden rounded-cc-lg border border-cc-gray-200 bg-cc-bg-surface shadow-cc-sm transition-all duration-[350ms] hover:shadow-cc"
-          >
-            <div className="relative aspect-[16/10] overflow-hidden">
-              <img
-                src={space.image}
-                alt={space.title}
-                className="h-full w-full object-cover transition-transform duration-[350ms] hover:scale-105"
-                loading="lazy"
-              />
-              <span className="absolute left-3 top-3 rounded-cc-pill bg-cc-primary/90 px-3 py-1 text-xs font-semibold text-cc-white backdrop-blur-sm">
-                {space.tag}
-              </span>
-            </div>
-            <div className="p-5">
-              <h3 className="text-base font-bold text-cc-text-heading">{space.title}</h3>
-              <p className="mt-2 text-sm text-cc-text-muted-light">{space.description}</p>
-            </div>
-          </div>
-        ))}
+      <div className="mt-8">
+        <CampusGalleryGrid items={CAMPUS_SPACES} variant="grid" />
       </div>
     </div>
   );

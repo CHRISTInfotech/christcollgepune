@@ -3,7 +3,9 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import Seo from './Seo';
 import TestimonialCarousel from './TestimonialCarousel';
+import { CampusFeaturedFrame } from './CampusShowcase';
 import { getFacultyByDepartment } from '../data/faculty';
+import { CAMPUS_HERO_IMAGES } from '../data/campusSpaces';
 import {
   ChevronRightIcon,
   ChevronDownIcon,
@@ -98,19 +100,6 @@ function ExpandableText({ paragraphs = [], sentenceLimit = 3, quote = false, cla
   );
 }
 
-// Vision/Mission card: icon + heading, statement below, nothing else.
-function VisionMissionCard({ title, icon: Icon, statement }) {
-  return (
-    <div className="group rounded-cc-lg border border-cc-gray-200 bg-cc-bg-card p-6 sm:p-7 shadow-cc-sm transition-all duration-300 hover:-translate-y-1 hover:border-cc-primary/50 hover:shadow-cc">
-      <div className="flex items-center gap-3">
-        <Icon className="h-8 w-8 text-cc-gold shrink-0 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6" />
-        <h3 className="text-2xl font-semibold text-cc-primary">{title}</h3>
-      </div>
-      <p className="mt-3 text-sm sm:text-base text-cc-text-body leading-relaxed">{statement}</p>
-    </div>
-  );
-}
-
 // 3D Flip Card for Student Achievements:
 // Front side shows the full image (full width and height without cropping).
 // Hovering (or tapping) flips the card to reveal the full achievement details.
@@ -181,6 +170,8 @@ export default function DepartmentTemplate({
   departmentName,
   breadcrumbs = [],
   bannerImage,
+  aboutFacility = null,
+  visionFacility = null,
   newsTickerText,
   programmes = [],
   aboutParagraphs = [],
@@ -249,7 +240,7 @@ export default function DepartmentTemplate({
   };
 
   return (
-    <div className="min-h-screen bg-cc-bg-page text-cc-text-body">
+    <div className="min-h-screen bg-cc-bg-page">
       <Seo title={seoTitle || departmentName} description={seoDescription} />
 
       {breadcrumbs.length > 0 && (
@@ -383,7 +374,7 @@ export default function DepartmentTemplate({
                       key={item.id}
                       href={`#${item.id}`}
                       onClick={(e) => scrollToSection(e, item.id)}
-                      className={`group flex items-center justify-between px-3.5 py-3 text-sm font-medium rounded-cc-sm transition-all duration-200 ${isActive
+                      className={`group flex items-center justify-between px-3.5 py-3 text-left text-sm font-medium rounded-cc-sm transition-all duration-200 ${isActive
                           ? 'border-l-4 border-l-cc-gold bg-cc-primary/8 text-cc-primary font-bold shadow-xs pl-4'
                           : 'text-cc-text-body hover:bg-cc-bg-surface hover:text-cc-primary hover:translate-x-1'
                         }`}
@@ -433,7 +424,7 @@ export default function DepartmentTemplate({
                       <Link
                         key={idx}
                         to={prog.path}
-                        className="group flex items-center justify-between rounded-cc-sm px-2.5 py-2 text-xs font-medium text-cc-text-body bg-white border border-cc-gray-200/80 hover:border-cc-primary/40 hover:bg-cc-primary/5 hover:text-cc-primary transition-all duration-150"
+                        className="group flex items-center justify-between rounded-cc-sm px-2.5 py-2 text-left text-xs font-medium text-cc-text-body bg-white border border-cc-gray-200/80 hover:border-cc-primary/40 hover:bg-cc-primary/5 hover:text-cc-primary transition-all duration-150"
                       >
                         <span className="truncate">{prog.title}</span>
                         <span className="text-cc-text-muted-light group-hover:text-cc-primary group-hover:translate-x-0.5 transition-transform">&rarr;</span>
@@ -449,7 +440,7 @@ export default function DepartmentTemplate({
                   <PhoneIcon className="h-3.5 w-3.5 text-cc-primary" />
                   Department Admissions
                 </p>
-                <p className="text-xs text-cc-text-body leading-relaxed mb-3">
+                <p className="text-left text-xs text-cc-text-body leading-relaxed mb-3">
                   Have questions about syllabus, eligibility, or admissions?
                 </p>
                 <Link
@@ -484,7 +475,7 @@ export default function DepartmentTemplate({
                     aria-hidden="true"
                     className="absolute inset-0 h-full w-full object-cover"
                   />
-                  <div className="absolute inset-0 bg-cc-bg-card/95" />
+                  <div className="absolute inset-0 bg-gradient-to-b from-cc-bg-card/82 via-cc-bg-card/68 to-cc-bg-card/76" />
                 </>
               )}
 
@@ -539,7 +530,7 @@ export default function DepartmentTemplate({
                       </div>
                     )}
                     <div className="flex flex-1 flex-col p-5">
-                      <h3 className="text-lg font-bold text-cc-primary group-hover:text-cc-primary-dark transition-colors">
+                      <h3 className="text-left text-lg font-bold text-cc-primary group-hover:text-cc-primary-dark transition-colors">
                         {prog.title}
                       </h3>
                       {prog.subtitle && (
@@ -549,7 +540,7 @@ export default function DepartmentTemplate({
                         </p>
                       )}
                       {prog.description && (
-                        <p className="mt-2.5 text-xs text-cc-text-body line-clamp-3 leading-relaxed">
+                        <p className="mt-2.5 text-left text-xs text-cc-text-body line-clamp-3 leading-relaxed">
                           {prog.description}
                         </p>
                       )}
@@ -577,38 +568,49 @@ export default function DepartmentTemplate({
               </div>
             </motion.section>
 
-            {/* 2. About the Department Section (Full Width) */}
+            {/* 2. About the Department Card + Campus Facility Photo Card */}
             <motion.section
               id="about"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
-              className="scroll-mt-28 flex flex-col rounded-cc-lg border border-cc-gray-200 bg-cc-bg-card p-6 sm:p-8 shadow-cc-xs"
+              className="scroll-mt-28 grid gap-6 lg:grid-cols-[1.15fr_0.9fr] lg:items-stretch"
             >
-              <div className="border-b border-cc-gray-200 pb-3">
-                <div className="flex items-center gap-2 mb-1">
-                  <span className="h-1 w-6 rounded-full bg-cc-gold" />
-                  <span className="h-1 w-3 rounded-full bg-cc-primary" />
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-cc-gold-dark">
-                    Overview
-                  </span>
+              <div className="flex flex-col justify-start rounded-cc-lg border border-cc-gray-200 bg-cc-bg-card p-6 sm:p-8 shadow-cc-xs">
+                <div className="border-b border-cc-gray-200 pb-3">
+                  <div className="flex items-center gap-2 mb-1">
+                    <span className="h-1 w-6 rounded-full bg-cc-gold" />
+                    <span className="h-1 w-3 rounded-full bg-cc-primary" />
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-cc-gold-dark">
+                      Overview
+                    </span>
+                  </div>
+                  <h3 className="flex items-center gap-2 text-2xl font-bold text-cc-primary">
+                    <BuildingIcon className="h-6 w-6 text-cc-primary shrink-0" />
+                    About the Department
+                  </h3>
                 </div>
-                <h3 className="flex items-center gap-2 text-2xl font-bold text-cc-primary">
-                  <BuildingIcon className="h-6 w-6 text-cc-primary shrink-0" />
-                  About the Department
-                </h3>
+
+                <ExpandableText
+                  paragraphs={aboutParagraphs}
+                  sentenceLimit={3}
+                  boldLastParagraph
+                  className="mt-5 text-sm sm:text-base text-cc-text-body leading-relaxed text-left space-y-4"
+                />
               </div>
 
-              <ExpandableText
-                paragraphs={aboutParagraphs}
-                sentenceLimit={3}
-                boldLastParagraph
-                className="mt-5 flex-1 text-sm sm:text-base text-cc-text-body leading-relaxed text-justify space-y-4"
-              />
+              <div className="flex flex-col justify-center rounded-cc-lg border border-cc-gray-200 bg-cc-bg-card p-4 sm:p-5 shadow-cc-xs">
+                <CampusFeaturedFrame
+                  image={aboutFacility?.image || CAMPUS_HERO_IMAGES.mainBuilding}
+                  title={aboutFacility?.title || 'Christ College, Pune'}
+                  tag={aboutFacility?.tag || 'Campus Facility'}
+                  alt={aboutFacility?.title || `${departmentName} facility at Christ College, Pune`}
+                />
+              </div>
             </motion.section>
 
-            {/* 3. Vision & Mission Cards (Placed directly after About Us) */}
+            {/* 3. Vision & Mission Stylish Split + Department Facility Photo Card */}
             {(vision || mission) && (
               <motion.section
                 id="vision"
@@ -616,32 +618,65 @@ export default function DepartmentTemplate({
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5 }}
-                className="scroll-mt-28"
+                className="scroll-mt-28 grid gap-6 lg:grid-cols-[0.9fr_1.15fr] lg:items-stretch"
               >
-                <div className="mb-6 flex items-center justify-between border-b border-cc-gray-200 pb-3">
-                  <div>
+                <div className="order-2 lg:order-1 flex flex-col justify-center rounded-cc-lg border border-cc-gray-200 bg-cc-bg-card p-4 sm:p-5 shadow-cc-xs">
+                  <CampusFeaturedFrame
+                    image={visionFacility?.image || CAMPUS_HERO_IMAGES.chavaraHall}
+                    title={visionFacility?.title || 'Chavara Hall Auditorium'}
+                    tag={visionFacility?.tag || 'Department Space'}
+                    alt={visionFacility?.title || `${departmentName} academic space at Christ College, Pune`}
+                  />
+                </div>
+
+                <div className="order-1 lg:order-2 flex flex-col justify-center rounded-cc-lg border border-cc-gray-200 bg-cc-bg-card p-6 sm:p-7 shadow-cc-xs">
+                  <div className="mb-4 border-b border-cc-gray-200 pb-3">
                     <div className="flex items-center gap-2 mb-1">
-                      <span className="h-1.5 w-8 rounded-full bg-cc-gold" />
-                      <span className="h-1.5 w-4 rounded-full bg-cc-primary" />
-                      <span className="text-xs font-bold uppercase tracking-wider text-cc-gold-dark">
+                      <span className="h-1 w-6 rounded-full bg-cc-gold" />
+                      <span className="h-1 w-3 rounded-full bg-cc-primary" />
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-cc-gold-dark">
                         Guiding Philosophy
                       </span>
                     </div>
-                    <h2 className="text-2xl sm:text-3xl font-extrabold text-cc-text-heading flex items-center gap-2.5">
-                      <CompassIcon className="h-7 w-7 text-cc-primary shrink-0" />
+                    <h2 className="flex items-center gap-2 text-2xl font-bold text-cc-primary">
+                      <CompassIcon className="h-6 w-6 text-cc-primary shrink-0" />
                       Vision &amp; Mission
                     </h2>
                   </div>
-                </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                  {vision && (
-                    <VisionMissionCard title="Vision" icon={LightbulbIcon} statement={vision} />
-                  )}
+                  <div className="space-y-4">
+                    {vision && (
+                      <div className="relative overflow-hidden rounded-xl border-l-4 border-cc-gold bg-gradient-to-br from-cc-primary-deeper via-cc-primary to-cc-primary-dark p-5 text-white shadow-cc-sm">
+                        <LightbulbIcon
+                          className="pointer-events-none absolute -right-3 -bottom-3 h-20 w-20 text-white/10"
+                          aria-hidden="true"
+                        />
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-0.5 text-[11px] font-bold uppercase tracking-[0.14em] text-cc-gold">
+                          <LightbulbIcon className="h-3.5 w-3.5" />
+                          Our Vision
+                        </span>
+                        <p className="relative z-10 mt-3 text-sm leading-relaxed text-white/95">
+                          {vision}
+                        </p>
+                      </div>
+                    )}
 
-                  {mission && (
-                    <VisionMissionCard title="Mission" icon={TargetIcon} statement={mission} />
-                  )}
+                    {mission && (
+                      <div className="relative overflow-hidden rounded-xl border border-cc-gold/50 border-l-4 border-l-cc-primary bg-gradient-to-br from-[#fdf9f2] via-white to-[#f8efe1] p-5 shadow-cc-xs">
+                        <TargetIcon
+                          className="pointer-events-none absolute -right-3 -bottom-3 h-20 w-20 text-cc-primary/10"
+                          aria-hidden="true"
+                        />
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-cc-primary/10 px-3 py-0.5 text-[11px] font-bold uppercase tracking-[0.14em] text-cc-primary">
+                          <TargetIcon className="h-3.5 w-3.5" />
+                          Our Mission
+                        </span>
+                        <p className="relative z-10 mt-3 text-sm leading-relaxed text-cc-text-heading">
+                          {mission}
+                        </p>
+                      </div>
+                    )}
+                  </div>
                 </div>
               </motion.section>
             )}
@@ -654,58 +689,36 @@ export default function DepartmentTemplate({
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5 }}
-                className="scroll-mt-28 relative overflow-hidden rounded-cc-lg border border-cc-gray-200 bg-cc-bg-card p-6 sm:p-7 shadow-cc-xs"
+                className="scroll-mt-28 relative overflow-hidden rounded-cc-lg border border-cc-gray-200 bg-cc-bg-card p-6 sm:p-8 shadow-cc-xs"
               >
                 {/* Background Watermark Quote Icon */}
-                <QuoteIcon className="absolute right-4 top-4 h-24 w-24 text-cc-gray-100 opacity-60 pointer-events-none -z-0" />
+                <QuoteIcon className="pointer-events-none absolute right-5 top-5 h-24 w-24 text-cc-gray-100 opacity-70" />
 
-                <div className="relative z-10 flex flex-col sm:flex-row items-center sm:items-start gap-6 sm:gap-8">
-                  <div className="flex flex-col items-center shrink-0">
-                    {hod.image ? (
-                      <div className="relative">
-                        <img
-                          src={hod.image}
-                          alt={hod.name}
-                          className="h-28 w-28 sm:h-32 sm:w-32 rounded-full object-cover object-top border-4 border-white ring-4 ring-cc-primary/20 shadow-cc-sm"
-                        />
-                        <span className="absolute bottom-1 right-1 flex h-7 w-7 items-center justify-center rounded-full bg-cc-gold text-cc-primary-deeper shadow-xs">
-                          <AwardIcon className="h-4 w-4" />
+                <div className="relative z-10">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-cc-gray-200 pb-3">
+                    <div>
+                      <div className="flex items-center gap-1.5">
+                        <span className="h-1 w-6 rounded-full bg-cc-gold" />
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-cc-gold-dark">
+                          Leadership
                         </span>
                       </div>
-                    ) : (
-                      <div className="flex h-28 w-28 sm:h-32 sm:w-32 items-center justify-center rounded-full bg-gradient-to-br from-cc-primary to-cc-primary-dark text-3xl font-extrabold text-white shadow-cc-sm">
-                        {hod.name.slice(0, 2)}
-                      </div>
-                    )}
-                    <p className="mt-3 text-center font-extrabold text-cc-text-heading text-base">{hod.name}</p>
-                    <p className="text-center text-xs text-cc-text-muted-light font-medium">{hod.title || 'Head of Department'}</p>
+                      <h3 className="text-xl sm:text-2xl font-extrabold text-cc-primary mt-0.5">
+                        Message from the Head of Department
+                      </h3>
+                    </div>
                   </div>
 
-                  <div className="flex-1 text-center sm:text-left">
-                    <div className="flex flex-wrap items-center justify-center sm:justify-between gap-2 border-b border-cc-gray-200 pb-3">
-                      <div>
-                        <div className="flex items-center gap-1.5 justify-center sm:justify-start">
-                          <span className="h-1 w-6 rounded-full bg-cc-gold" />
-                          <span className="text-[11px] font-bold uppercase tracking-wider text-cc-gold-dark">
-                            Leadership
-                          </span>
-                        </div>
-                        <h3 className="text-xl font-extrabold text-cc-primary mt-0.5">
-                          Message from the Head of Department
-                        </h3>
-                      </div>
-                      <span className="inline-flex items-center gap-1 rounded-full bg-cc-primary/10 px-3 py-1 text-xs font-bold text-cc-primary">
-                        <CheckCircleIcon className="h-3.5 w-3.5 text-cc-primary" />
-                        Department HoD
-                      </span>
-                    </div>
-
+                  <div className="mt-4">
                     <ExpandableText
                       paragraphs={hod.messageParagraphs || (hod.message ? [hod.message] : [])}
                       sentenceLimit={3}
                       quote
-                      className="mt-3 space-y-2 text-xs sm:text-sm text-cc-text-body leading-relaxed text-justify italic"
+                      className="space-y-3 text-sm text-cc-text-body leading-relaxed text-left italic"
                     />
+                    <p className="mt-4 text-sm font-bold text-cc-primary">
+                      — {hod.name}{hod.title ? `, ${hod.title}` : ''}
+                    </p>
                   </div>
                 </div>
               </motion.section>
@@ -735,29 +748,29 @@ export default function DepartmentTemplate({
                   </h2>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div className="flex flex-wrap justify-center gap-5">
                   {activities.map((act, index) => {
                     const CardWrapper = act.path ? Link : 'div';
                     return (
                       <motion.div
                         key={index}
                         whileHover={{ y: -6, transition: { duration: 0.2 } }}
-                        className="flex"
+                        className="flex w-full sm:w-[calc(50%-0.625rem)] lg:w-[calc(33.333%-0.84rem)]"
                       >
                         <CardWrapper
                           to={act.path}
                           className="group flex flex-1 flex-col overflow-hidden rounded-cc-lg border border-cc-gray-200 bg-cc-bg-card shadow-cc-xs transition-all duration-300 hover:shadow-cc hover:border-cc-primary"
                         >
-                          <div className="relative h-40 w-full overflow-hidden bg-cc-gray-100">
+                          <div className="relative h-48 w-full overflow-hidden bg-cc-gray-100">
                             <img
                               src={act.image}
                               alt={act.name}
-                              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.08]"
+                              className="h-full w-full object-cover object-[50%_20%] transition-transform duration-500 group-hover:scale-[1.06]"
                             />
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+                            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
                           </div>
                           <div className="flex flex-1 flex-col p-4 text-center sm:text-left">
-                            <h4 className="text-sm font-bold text-cc-primary group-hover:text-cc-primary-dark transition-colors break-words">
+                            <h4 className="text-sm font-bold text-cc-primary group-hover:text-cc-primary-dark transition-colors">
                               {act.name}
                             </h4>
                             <p className="mt-1.5 text-xs text-cc-text-muted-light line-clamp-2 leading-relaxed">

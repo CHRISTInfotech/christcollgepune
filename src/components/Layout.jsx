@@ -6,6 +6,7 @@ import Footer from './Footer';
 import ScrollToTop from './ScrollToTop';
 import { pageTransition } from '../motion/variants';
 import { standard } from '../motion/transitions';
+import { installPdffolio, openHashSharedPdf, tagPagePdfLinks } from '../utils/pdffolio';
 
 export default function Layout() {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
@@ -16,12 +17,28 @@ export default function Layout() {
     if ('scrollRestoration' in window.history) {
       window.history.scrollRestoration = 'manual';
     }
+    installPdffolio();
   }, []);
 
   useEffect(() => {
     // Scroll window immediately to the top whenever pathname or search params change
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   }, [location.pathname, location.search]);
+
+  useEffect(() => {
+    const main = document.getElementById('main-content');
+    if (!main) return undefined;
+
+    const syncPdfLinks = () => {
+      tagPagePdfLinks();
+      openHashSharedPdf();
+    };
+
+    syncPdfLinks();
+    const observer = new MutationObserver(syncPdfLinks);
+    observer.observe(main, { childList: true, subtree: true });
+    return () => observer.disconnect();
+  }, [location.pathname, location.hash]);
 
   return (
     <div className="flex min-h-screen flex-col">

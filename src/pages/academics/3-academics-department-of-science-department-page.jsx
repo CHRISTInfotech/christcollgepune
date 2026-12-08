@@ -1,11 +1,12 @@
 import DepartmentTemplate from '../../components/DepartmentTemplate';
+import { CAMPUS_HERO_IMAGES } from '../../data/campusSpaces';
 import departmentBanner from '../../assets/images/3-academics-department-of-science-department-page/department-banner.JPG';
 import hodNilimaShingate from '../../assets/images/3-academics-department-of-science-department-page/hod-nilima-shingate.jpg';
-import events from '../../assets/images/3-academics-department-of-science-department-page/events.JPG';
-import ccsa from '../../assets/images/3-academics-department-of-science-department-page/ccsa.jpg';
-import clubActivities from '../../assets/images/3-academics-department-of-science-department-page/club-activities.JPG';
-import facultyPublications from '../../assets/images/3-academics-department-of-science-department-page/faculty-publications.jpg';
-import eventsAndActivities from '../../assets/images/gallery/aiml-workshop-learn-build-apply/1.jpg';
+import events from '../../assets/images/gallery/technotsav-2026/2.jpg';
+import ccsa from '../../assets/images/gallery/ccsa-inauguration-2026/4.jpg';
+import clubActivities from '../../assets/images/gallery/aiml-workshop-learn-build-apply/3.jpg';
+import facultyPublications from '../../assets/images/gallery/higher-education-opportunity/1.jpg';
+import eventsAndActivities from '../../assets/images/gallery/aarambh-2026/4.jpg';
 import achievementSandesh from '../../assets/images/3-academics-department-of-science-department-page/achievement-sandesh-waghmare.jpg';
 import achievementBharat1 from '../../assets/images/3-academics-department-of-science-department-page/achievement-bharat-singh-rajpurohit-1.png';
 import achievementDouglas from '../../assets/images/3-academics-department-of-science-department-page/achievement-douglas-fernandes.png';
@@ -33,8 +34,8 @@ const ABOUT_PARAGRAPHS = [
 const ACTIVITIES = [
   { name: 'Fests', description: 'Department festivals and technical fests held throughout the academic year.', image: events, path: '/academics/department-of-science/festivals' },
   { name: 'CCSA', description: 'Christ College Science Association', image: ccsa, path: '/academics/department-of-science/association' },
-  { name: 'Conference/Workshop/Exhibitions', description: 'Conferences, workshops and exhibitions organised by the department.', image: clubActivities, path: '/academics/department-of-science/activities' },
-  { name: 'Seminars/ Corporate Connect', description: 'Industry seminars and guest talks connecting students with the corporate world.', image: facultyPublications, path: '/academics/department-of-science/seminars-and-corporate-connect' },
+  { name: 'Conference / Workshop / Exhibitions', description: 'Conferences, workshops and exhibitions organised by the department.', image: clubActivities, path: '/academics/department-of-science/activities' },
+  { name: 'Seminars / Corporate Connect', description: 'Industry seminars and guest talks connecting students with the corporate world.', image: facultyPublications, path: '/academics/department-of-science/seminars-and-corporate-connect' },
   { name: 'Events and Activities', description: 'Department events, activities and photo highlights.', image: eventsAndActivities, path: '/media-and-gallery/gallery?department=Science' },
 ];
 
@@ -59,6 +60,16 @@ export default function DepartmentOfSciencePage() {
       departmentName="Department of Science"
       breadcrumbs={[{ label: 'Department of Science' }]}
       bannerImage={departmentBanner}
+      aboutFacility={{
+        image: CAMPUS_HERO_IMAGES.smartRoom,
+        title: 'Smart Classroom & Gallery Theatre',
+        tag: 'Campus Facility',
+      }}
+      visionFacility={{
+        image: CAMPUS_HERO_IMAGES.itCentre,
+        title: 'IT Infrastructure & Control Centre',
+        tag: 'Digital Campus',
+      }}
       programmes={PROGRAMMES}
       aboutParagraphs={ABOUT_PARAGRAPHS}
       vision="To be a recognized leader in delivering exceptional technical education, fostering a research-driven environment, and equipping students with the cutting-edge skills and practical experience needed to thrive in the ever-evolving computing industry and academia. Our ultimate goal is to contribute to societal progress by producing highly skilled graduates who make meaningful contributions to the field."

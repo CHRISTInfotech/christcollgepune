@@ -67,7 +67,9 @@ function  App() {
             }
           />
           {ROUTES.map((route) => {
-            const RealPage = componentMap[route.id];
+            const RealPage =
+              componentMap[route.id] ||
+              (route.id.startsWith('6-campus-life-campus-') ? componentMap['6-campus-life-campus'] : null);
             return (
               <Route
                 key={route.path}

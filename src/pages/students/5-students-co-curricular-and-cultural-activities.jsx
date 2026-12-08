@@ -1,6 +1,29 @@
 import TabbedContentPage from '../../components/TabbedContentPage';
+import { CampusGalleryGrid } from '../../components/CampusShowcase';
 import { UsersIcon, AwardIcon, CompassIcon } from '../../components/icons';
 import culturalsBanner from '../../assets/home/culturals.jpg';
+import { CAMPUS_HERO_IMAGES } from '../../data/campusSpaces';
+
+const CULTURAL_VENUES = [
+  {
+    id: 'cultural-chavara',
+    title: 'Chavara Hall Auditorium',
+    tag: 'Auditorium',
+    image: CAMPUS_HERO_IMAGES.chavaraHall,
+  },
+  {
+    id: 'cultural-open-stage',
+    title: 'Open Stage Plaza',
+    tag: 'Outdoor Stage',
+    image: CAMPUS_HERO_IMAGES.openStage,
+  },
+  {
+    id: 'cultural-sca-room',
+    title: 'SCA Music & Practice Room',
+    tag: 'Music Studio',
+    image: CAMPUS_HERO_IMAGES.scaRoom,
+  },
+];
 
 const PILLARS = [
   {
@@ -124,6 +147,11 @@ function OverviewTab() {
             <p className="mt-2 text-sm text-cc-text-muted-light">{pillar.description}</p>
           </div>
         ))}
+      </div>
+
+      <h2 className="mt-14">Campus Performance Stages &amp; Studios</h2>
+      <div className="mt-6">
+        <CampusGalleryGrid items={CULTURAL_VENUES} variant="bento" />
       </div>
     </>
   );

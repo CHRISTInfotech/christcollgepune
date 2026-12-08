@@ -112,3 +112,20 @@
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* Match pdffolio reader/flipbook controls to the college maroon & gold theme */
+:root {
+  --pdffolio-ink: #610912;
+  --pdffolio-accent: #d39e02;
+}
+
+/* pdffolio appends its SVG symbol sprite without dimensions; collapse it out of flow
+   so it doesn't add 150px of blank space below the footer while keeping <use> icons working. */
+.pdffolio-sprite,
+#cvb-sprite {
+  position: fixed;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}

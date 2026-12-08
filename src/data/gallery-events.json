@@ -114,6 +114,12 @@
     "photoCount": 5
   },
   {
+    "name": "Campus & Facilities",
+    "slug": "campus-and-facilities",
+    "department": null,
+    "photoCount": 18
+  },
+  {
     "name": "CCSA Inauguration 2026",
     "slug": "ccsa-inauguration-2026",
     "department": "Science",

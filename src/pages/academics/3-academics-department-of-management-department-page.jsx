@@ -1,13 +1,13 @@
 import DepartmentTemplate from '../../components/DepartmentTemplate';
+import { CAMPUS_HERO_IMAGES } from '../../data/campusSpaces';
 import departmentBanner from '../../assets/images/3-academics-department-of-management-department-page/department-banner.jpg';
 import hodDeepaSujith from '../../assets/images/3-academics-department-of-management-department-page/hod-deepa-sujith.png';
-import fiesta from '../../assets/images/3-academics-department-of-management-department-page/fiesta.png';
-import ccma from '../../assets/images/3-academics-department-of-management-department-page/ccma.png';
-import corporateConnect from '../../assets/images/3-academics-department-of-management-department-page/corporate-connect.JPG';
-import marketingConclave from '../../assets/images/3-academics-department-of-management-department-page/marketing-conclave.jpg';
-import campusUpdates from '../../assets/images/3-academics-department-of-management-department-page/campus-updates.JPG';
-import facultyPublications from '../../assets/images/3-academics-department-of-management-department-page/faculty-publications.jpg';
-import eventsAndActivities from '../../assets/images/gallery/ai-logic-hunt-2026/1.jpg';
+import fiesta from '../../assets/images/gallery/fiesta-2026/3.jpg';
+import ccma from '../../assets/images/gallery/ai-logic-hunt-2026/2.jpg';
+import marketingConclave from '../../assets/images/gallery/marketing-conclave-marketing-5-0/4.jpg';
+import campusUpdates from '../../assets/images/gallery/smart-india/2.jpg';
+import facultyPublications from '../../assets/images/gallery/campus2corporate/1.jpg';
+import eventsAndActivities from '../../assets/images/gallery/tatva-2026/1.jpg';
 import { getTestimonialsByDepartment } from '../../data/testimonials';
 
 const PROGRAMMES = [
@@ -28,10 +28,10 @@ const ABOUT_PARAGRAPHS = [
 const ACTIVITIES = [
   { name: 'Fests', description: 'Annual business and management festival showcasing student talents.', image: fiesta, path: '/academics/department-of-management/festivals' },
   { name: 'CCMA', description: 'Christ College Management Association', image: ccma, path: '/academics/department-of-management/association' },
-  { name: 'Conference/Workshop/Exhibitions', description: 'Conferences, workshops and exhibitions organised by the department.', image: marketingConclave, path: '/academics/department-of-management/activities' },
+  { name: 'Conference / Workshop / Exhibitions', description: 'Conferences, workshops and exhibitions organised by the department.', image: marketingConclave, path: '/academics/department-of-management/activities' },
   { name: 'Newsletter', description: 'Department newsletter — Eloquence.', image: campusUpdates, path: '/academics/department-of-management/newsletter' },
-  { name: 'Seminars/ Corporate Connect', description: 'Industry seminars and guest talks connecting students with the corporate world.', image: facultyPublications, path: '/academics/department-of-management/seminars-and-corporate-connect' },
-  { name: 'Events and Activities', description: 'Department events, activities and photo highlights.', image: eventsAndActivities, path: '/media-and-gallery/gallery?department=Management' },
+  { name: 'Seminars / Corporate Connect', description: 'Industry seminars and guest talks connecting students with the corporate world.', image: facultyPublications, path: '/academics/department-of-management/seminars-and-corporate-connect' },
+  { name: 'Events and Activities', description: 'Department events, activities and photo highlights.', image: eventsAndActivities, path: '/academics/department-of-management/events-and-activities' },
 ];
 
 const TESTIMONIALS = getTestimonialsByDepartment('management');
@@ -44,6 +44,16 @@ export default function DepartmentOfManagementPage() {
       departmentName="Department of Management"
       breadcrumbs={[{ label: 'Department of Management' }]}
       bannerImage={departmentBanner}
+      aboutFacility={{
+        image: CAMPUS_HERO_IMAGES.leadershipCentre,
+        title: 'Leadership Development Centre',
+        tag: 'Campus Facility',
+      }}
+      visionFacility={{
+        image: CAMPUS_HERO_IMAGES.seminarHall,
+        title: 'Acoustic Seminar Hall',
+        tag: 'Seminars & Talks',
+      }}
       programmes={PROGRAMMES}
       aboutParagraphs={ABOUT_PARAGRAPHS}
       vision="Our vision is to develop leaders of intellectual and ethical excellence who serve business and society at large."

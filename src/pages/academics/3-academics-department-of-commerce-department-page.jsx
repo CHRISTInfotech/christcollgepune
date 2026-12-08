@@ -1,11 +1,12 @@
 import DepartmentTemplate from '../../components/DepartmentTemplate';
+import { CAMPUS_HERO_IMAGES } from '../../data/campusSpaces';
 import departmentBanner from '../../assets/images/3-academics-department-of-commerce-department-page/department-banner.JPG';
 import hodDeepaSujith from '../../assets/images/3-academics-department-of-commerce-department-page/hod-deepa-sujith.jpg';
-import desafio from '../../assets/images/3-academics-department-of-commerce-department-page/desafio.jpg';
-import ccca from '../../assets/images/3-academics-department-of-commerce-department-page/ccca.jpg';
-import webinar from '../../assets/images/3-academics-department-of-commerce-department-page/webinar.jpg';
-import eventsAndActivities from '../../assets/images/gallery/mou-tally-addon-course/1.jpg';
-import facultyPublications from '../../assets/images/3-academics-department-of-commerce-department-page/faculty-publications.jpg';
+import desafio from '../../assets/images/gallery/desafio-2026/3.jpg';
+import ccca from '../../assets/images/gallery/comclave-26/5.jpg';
+import webinar from '../../assets/images/gallery/sabka-saath-sabka-vikas/1.jpg';
+import eventsAndActivities from '../../assets/images/gallery/from-case-studies-to-entrepreneurship/1.jpg';
+import facultyPublications from '../../assets/images/gallery/financial-awareness-programme/1.jpg';
 import achievementMansiNege5thRank from '../../assets/images/3-academics-department-of-commerce-department-page/achievement-mansi-nege-5th-rank.jpg';
 import achievementRankHolders from '../../assets/images/3-academics-department-of-commerce-department-page/achievement-mansi-pratyusha-rank-holders.png';
 import { getTestimonialsByDepartment } from '../../data/testimonials';
@@ -22,8 +23,8 @@ const ABOUT_PARAGRAPHS = [
 const ACTIVITIES = [
   { name: 'Fests', description: 'Department festival and competition showcasing student skills and creativity.', image: desafio, path: '/academics/department-of-commerce/festivals' },
   { name: 'CCCA', description: 'Christ College Commerce Association', image: ccca, path: '/academics/department-of-commerce/association' },
-  { name: 'Conference/Workshop/Exhibitions', description: 'Conferences, workshops and exhibitions organised by the department.', image: webinar, path: '/academics/department-of-commerce/activities' },
-  { name: 'Seminars/ Corporate Connect', description: 'Industry seminars and guest talks connecting students with the corporate world.', image: facultyPublications, path: '/academics/department-of-commerce/seminars-and-corporate-connect' },
+  { name: 'Conference / Workshop / Exhibitions', description: 'Conferences, workshops and exhibitions organised by the department.', image: webinar, path: '/academics/department-of-commerce/activities' },
+  { name: 'Seminars / Corporate Connect', description: 'Industry seminars and guest talks connecting students with the corporate world.', image: facultyPublications, path: '/academics/department-of-commerce/seminars-and-corporate-connect' },
   { name: 'Events and Activities', description: 'Department events, activities and photo highlights.', image: eventsAndActivities, path: '/academics/department-of-commerce/events-and-activities' },
 ];
 
@@ -52,6 +53,16 @@ export default function DepartmentOfCommercePage() {
       departmentName="Department of Commerce"
       breadcrumbs={[{ label: 'Department of Commerce' }]}
       bannerImage={departmentBanner}
+      aboutFacility={{
+        image: CAMPUS_HERO_IMAGES.multipurposeHall,
+        title: 'Multipurpose Collaboration Hall',
+        tag: 'Campus Facility',
+      }}
+      visionFacility={{
+        image: CAMPUS_HERO_IMAGES.meetingRoom,
+        title: 'Board & Meeting Room',
+        tag: 'Conference Space',
+      }}
       programmes={PROGRAMMES}
       aboutParagraphs={ABOUT_PARAGRAPHS}
       vision="Cultivating leaders, shaping futures, empowering minds, creating excellence."

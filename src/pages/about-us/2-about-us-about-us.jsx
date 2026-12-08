@@ -1,5 +1,20 @@
+import { Link } from 'react-router-dom';
 import PageHeader from '../../components/PageHeader';
 import Seo from '../../components/Seo';
+import { CampusFeaturedFrame, CampusGalleryGrid } from '../../components/CampusShowcase';
+import { CAMPUS_HERO_IMAGES, CAMPUS_SPACES } from '../../data/campusSpaces';
+
+const ABOUT_HIGHLIGHT_IDS = [
+  'campus-lawn',
+  'seminar-hall',
+  'chavara-hall',
+  'leadership-centre',
+  'canteen',
+  'football-ground',
+];
+const ABOUT_CAMPUS_SPACES = ABOUT_HIGHLIGHT_IDS
+  .map((id) => CAMPUS_SPACES.find((s) => s.id === id))
+  .filter(Boolean);
 
 const VALUES = ['Faith in God', 'Moral Uprightness', 'Social Responsibility', 'Pursuit of Excellence'];
 
@@ -13,8 +28,7 @@ export default function AboutUs() {
       <PageHeader title="About Us" breadcrumbs={[{ label: 'About Us' }]} />
 
       <section className="mx-auto max-w-[1200px] px-6 py-16">
-        <div className="grid gap-8  lg:items-center">
-
+        <div className="grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:items-center">
           <div>
             <p className="text-cc-text-body">
               Christ College, Pune, represents an esteemed initiative by the Carmel Vidya Bhavan
@@ -35,6 +49,13 @@ export default function AboutUs() {
               engage thoughtfully with the complexities of the modern world.
             </p>
           </div>
+
+          <CampusFeaturedFrame
+            image={CAMPUS_HERO_IMAGES.mainBuilding}
+            title="Christ College, Pune"
+            tag="Our Campus"
+            alt="Christ College, Pune building facade"
+          />
         </div>
       </section>
 
@@ -87,6 +108,27 @@ export default function AboutUs() {
               </ul>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-[1200px] px-6 py-16">
+        <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
+          <div className="max-w-2xl text-center sm:text-left">
+            <h2>Campus &amp; Learning Environment</h2>
+            <p className="mt-2 text-sm text-cc-text-muted-light">
+              Modern classrooms, auditoriums, green open spaces, and athletic facilities built to support holistic student formation.
+            </p>
+          </div>
+          <Link
+            to="/campus-life/campus"
+            className="inline-flex shrink-0 items-center gap-2 rounded-cc-pill bg-cc-primary px-5 py-2.5 text-xs font-semibold uppercase tracking-wide text-white transition-colors hover:bg-cc-primary-dark"
+          >
+            Explore All Campus Spaces &rarr;
+          </Link>
+        </div>
+
+        <div className="mt-8">
+          <CampusGalleryGrid items={ABOUT_CAMPUS_SPACES} variant="bento" />
         </div>
       </section>
     </>

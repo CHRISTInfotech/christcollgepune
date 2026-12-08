@@ -37,11 +37,11 @@ export default function TestimonialCarousel({ testimonials = [], autoPlayInterva
 
   return (
     <div
-      className="mx-auto max-w-2xl"
+      className="mx-auto max-w-4xl"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
-      <div className="flex items-center gap-4">
+      <div className="flex items-center gap-3 sm:gap-4">
         <button
           type="button"
           onClick={goPrev}
@@ -51,20 +51,31 @@ export default function TestimonialCarousel({ testimonials = [], autoPlayInterva
           <ChevronDownIcon className="rotate-90" />
         </button>
 
-        <div className="flex-1 rounded-cc-lg border border-cc-gray-200 bg-cc-bg-card p-8 text-center shadow-cc-sm transition-opacity duration-300">
-          {current.photo && (
-            <img
-              src={current.photo}
-              alt={current.name}
-              className="mx-auto h-16 w-16 rounded-full border border-cc-gray-200 object-cover object-top"
-              onError={(e) => {
-                e.target.style.display = 'none';
-              }}
-            />
-          )}
-          <p className="mt-4 text-sm italic text-cc-text-muted-light">&ldquo;{current.quote}&rdquo;</p>
-          <p className="mt-4 font-semibold text-cc-text-heading">{current.name}</p>
-          <p className="text-xs text-cc-text-muted-light">{current.programme}</p>
+        <div className="flex-1 min-w-0 rounded-cc-lg border border-cc-gray-200 bg-cc-bg-card p-6 sm:p-8 shadow-cc-sm transition-opacity duration-300">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-7">
+            <div className="flex flex-col items-center sm:items-center text-center sm:w-44 shrink-0 sm:border-r sm:border-cc-gray-200 sm:pr-6">
+              {current.photo && (
+                <img
+                  src={current.photo}
+                  alt={current.name}
+                  className="h-20 w-20 rounded-full border-2 border-cc-gold/60 object-cover object-top shadow-cc-xs"
+                  onError={(e) => {
+                    e.target.style.display = 'none';
+                  }}
+                />
+              )}
+              <p className="mt-3 font-bold text-cc-primary text-sm sm:text-base">{current.name}</p>
+              {current.programme && (
+                <p className="mt-0.5 text-xs font-medium text-cc-text-muted-light">{current.programme}</p>
+              )}
+            </div>
+
+            <div className="flex-1 min-w-0 text-center sm:text-left">
+              <p className="text-sm sm:text-[15px] italic leading-relaxed text-cc-text-body">
+                &ldquo;{current.quote}&rdquo;
+              </p>
+            </div>
+          </div>
         </div>
 
         <button

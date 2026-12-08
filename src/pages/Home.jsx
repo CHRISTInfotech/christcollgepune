@@ -13,17 +13,17 @@ import managementImg from '../assets/home/ManagementDept.jpg';
 import scienceImg from '../assets/home/ScienceDept.jpg';
 import campusLifeImg from '../assets/home/campusLife_20260716095700.jpg';
 import cpcgImg from '../assets/home/cpcg.jpg';
-import culturalsImg from '../assets/home/culturals.jpg';
-import councilImg from '../assets/images/5-students-student-council/council-banner.png';
-import nssImg from '../assets/home/nss.jpg';
+import culturalsImg from '../assets/images/gallery/aaghaz-2026/3.jpg';
+import councilImg from '../assets/images/gallery/leadership-training-workshop/5.jpg';
+import nssImg from '../assets/studentlife/NSS/nss-camp-group.jpg';
 import sportsImg from '../assets/home/sports.jpg';
 import facilityLabsImg from '../assets/home/CampusFacilitiesLab.jpg';
 import facilityLibraryImg from '../assets/home/CampusFacilitiesLibrary.jpg';
 import facilityItServicesImg from '../assets/home/CampusFacilitiesITService.png';
-import facilityAcademicsImg from '../assets/home/CampusFacilitiesAcadmics.jpg';
+import facilityAcademicsImg from '../assets/images/campus/smart-room.jpg';
 import facilityPlaygroundImg from '../assets/home/CampusFacilitiesPlayground.jpg';
 import facilityResearchImg from '../assets/home/CampusFacilitiesResearch.jpg';
-import facilityRecreationalImg from '../assets/home/CampusFacilitiesRecreationalAreas.jpg';
+import facilityRecreationalImg from '../assets/images/campus/sca-room.jpg';
 import facilityHealthImg from '../assets/home/CampusFacilitiesHealthandWlniness.jpg';
 
 // All real event photos from the Gallery page's own image set, with exact event names
@@ -261,7 +261,6 @@ const DEPARTMENTS = [
     image: artsImg,
     overview: '/academics/department-of-arts/department-page',
     programmes: [
-      { label: 'BA (Economics)', path: '/academics/department-of-arts/ba-economics' },
       { label: 'BA (English)', path: '/academics/department-of-arts/ba-english' },
       { label: 'BA (Psychology)', path: '/academics/department-of-arts/ba-psychology' },
     ],
@@ -505,11 +504,19 @@ function CampusFacilitiesSection() {
         viewport={{ once: true, amount: 0.15 }}
         variants={staggerContainer}
       >
-        <motion.div variants={staggerItem} className="mx-auto max-w-2xl text-center">
-          <h2>Campus Facilities</h2>
-          <p className="mt-3 text-cc-text-muted-light">
-            A well-equipped infrastructure to promote the academic, research, and cultural pursuits of CHRIST College Pune. An equal opportunity learning environment for every Christite.
-          </p>
+        <motion.div variants={staggerItem} className="flex flex-col items-center justify-between gap-4 sm:flex-row">
+          <div className="max-w-2xl text-center sm:text-left">
+            <h2>Campus Facilities</h2>
+            <p className="mt-3 text-cc-text-muted-light">
+              A well-equipped infrastructure to promote the academic, research, and cultural pursuits of CHRIST College Pune. An equal opportunity learning environment for every Christite.
+            </p>
+          </div>
+          <Link
+            to="/campus-life/campus"
+            className="inline-flex shrink-0 items-center gap-2 rounded-cc-pill border border-cc-primary/25 bg-cc-bg-card px-5 py-2.5 text-xs font-semibold uppercase tracking-wide text-cc-primary shadow-cc-xs transition-colors hover:bg-cc-primary hover:text-white"
+          >
+            Explore Campus Spaces &rarr;
+          </Link>
         </motion.div>
 
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -517,7 +524,8 @@ function CampusFacilitiesSection() {
             const Icon = facility.icon || BuildingIcon;
             return (
               <motion.div key={facility.path} variants={staggerItem}>
-                <div
+                <Link
+                  to={facility.path}
                   className="group relative flex aspect-[4/3] flex-col justify-end overflow-hidden rounded-cc-lg shadow-cc-sm transition-all duration-[350ms] hover:-translate-y-1 hover:shadow-cc"
                 >
                   <img
@@ -548,7 +556,7 @@ function CampusFacilitiesSection() {
                       {facility.description}
                     </span>
                   </span>
-                </div>
+                </Link>
               </motion.div>
             );
           })}
@@ -605,7 +613,7 @@ export default function Home() {
         transition={emphasis}
       >
         <div className="grid gap-4">
-          <div className="relative flex aspect-[16/9] flex-col justify-end overflow-hidden rounded-cc-lg bg-gradient-to-br from-[#3b0409] via-[#610912] to-[#1e0205] shadow-inner sm:aspect-[21/9] lg:aspect-[2.2/1]">
+          <div className="relative flex h-[260px] w-full flex-col justify-end overflow-hidden rounded-cc-lg bg-gradient-to-br from-[#3b0409] via-[#610912] to-[#1e0205] shadow-inner sm:h-[340px] md:h-[420px] lg:h-[490px]">
             <HeroVideo />
           </div>
 

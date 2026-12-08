@@ -1,5 +1,31 @@
 import PageHeader from '../../components/PageHeader';
 import Seo from '../../components/Seo';
+import { CampusGalleryGrid } from '../../components/CampusShowcase';
+import { CAMPUS_HERO_IMAGES } from '../../data/campusSpaces';
+
+const HISTORY_GALLERY = [
+  {
+    id: 'history-main',
+    title: 'Christ College, Pune',
+    tag: 'Since 2007–2008',
+    image: CAMPUS_HERO_IMAGES.mainBuilding,
+    alt: 'Christ College, Pune building facade',
+  },
+  {
+    id: 'history-lawns',
+    title: 'Landscaped Campus Gardens',
+    tag: 'Green Campus',
+    image: CAMPUS_HERO_IMAGES.campusLawn,
+    alt: 'Green landscaped lawns and walkways on Christ College, Pune campus',
+  },
+  {
+    id: 'history-courtyard',
+    title: 'Campus Entrance Courtyard',
+    tag: 'CMI Legacy',
+    image: CAMPUS_HERO_IMAGES.courtyardBuilding,
+    alt: 'Entrance courtyard steps of Christ College, Pune',
+  },
+];
 
 const PROGRAMMES = [
   'BA',
@@ -68,6 +94,10 @@ export default function History() {
               ))}
             </ul>
           </div>
+        </div>
+
+        <div className="mt-12">
+          <CampusGalleryGrid items={HISTORY_GALLERY} variant="bento" />
         </div>
       </section>
     </>

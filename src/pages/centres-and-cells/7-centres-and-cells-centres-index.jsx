@@ -12,7 +12,6 @@ import imgNature from '../../assets/centres/thumbs/nature_club.png';
 import imgNirmiti from '../../assets/centres/thumbs/nirmiti_start_up_and_innovation_centre.png';
 import imgResearch from '../../assets/centres/thumbs/research_cell.png';
 import imgChd from '../../assets/centres/thumbs/centre_for_holistic_development.png';
-import imgMou from '../../assets/centres/thumbs/mou.png';
 import imgCdm from '../../assets/centres/thumbs/centre_for_digital__media.png';
 import imgSca from '../../assets/centres/thumbs/student_cultural_association.png';
 import imgNss from '../../assets/centres/thumbs/national_service_scheme.png';
@@ -37,7 +36,6 @@ const CATEGORIES = [
       { name: 'Research Cell', tagline: 'Research, innovation & publications', image: imgResearch, path: '/centres-and-cells/research-cell' },
       { name: 'Nirmiti Start Up and Innovation Centre', tagline: 'Startup incubation & entrepreneurship', image: imgNirmiti, path: '/centres-and-cells/nirmiti-start-up-and-innovation-centre' },
       { name: 'Intellectual Property Rights Cell', tagline: 'Patents, copyright & IP awareness', image: imgIprc, path: '/centres-and-cells/intellectual-property-rights-cell' },
-      { name: 'MoU and Activities', tagline: 'Institutional collaborations & partnerships', image: imgMou, path: '/naac-iqac/iqac/mou-and-activities' },
       { name: 'Centre For Digital Media', tagline: 'Branding, media & communications', image: imgCdm, path: '/centres-and-cells/centre-for-digital-media' },
       { name: 'Library', tagline: 'Books, journals & digital resources', image: imgLibrary, path: '/centres-and-cells/library/about-us' },
     ],

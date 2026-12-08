@@ -1,12 +1,13 @@
 import DepartmentTemplate from '../../components/DepartmentTemplate';
+import { CAMPUS_HERO_IMAGES } from '../../data/campusSpaces';
 import departmentBanner from '../../assets/images/3-academics-department-of-arts-ba-department-programme-page/department-banner.JPG';
 import hodBijuSebastian from '../../assets/images/3-academics-department-of-arts-ba-department-programme-page/hod-biju-sebastian.png';
-import events from '../../assets/images/3-academics-department-of-arts-ba-department-programme-page/events.JPG';
-import association from '../../assets/images/3-academics-department-of-arts-ba-department-programme-page/association.JPG';
-import activities from '../../assets/images/3-academics-department-of-arts-ba-department-programme-page/activities.JPG';
+import events from '../../assets/images/gallery/udaan-2026/1.jpg';
+import association from '../../assets/images/gallery/beyond-the-classroom-odyssey/1.jpg';
+import activities from '../../assets/images/gallery/aspire-expo/1.jpg';
 import achievementKrishna from '../../assets/images/3-academics-department-of-arts-ba-department-programme-page/achievement-krishna-chauhan.png';
-import facultyPublications from '../../assets/images/3-academics-department-of-arts-ba-department-programme-page/faculty-publications.jpg';
-import eventsAndActivities from '../../assets/images/gallery/aspire-expo/1.jpg';
+import facultyPublications from '../../assets/images/gallery/observed-climate-change-seminar/1.jpg';
+import eventsAndActivities from '../../assets/images/gallery/freshers-day-arts/1.jpg';
 import { getTestimonialsByDepartment } from '../../data/testimonials';
 
 const PROGRAMMES = [
@@ -28,8 +29,8 @@ const ABOUT_PARAGRAPHS = [
 const ACTIVITIES = [
   { name: 'Fests', description: 'Department festivals and cultural celebrations.', image: events, path: '/academics/department-of-arts/festivals' },
   { name: 'CCAA', description: 'Christ College Arts Association', image: association, path: '/academics/department-of-arts/association' },
-  { name: 'Conference/Workshop/Exhibitions', description: 'Conferences, workshops and exhibitions organised by the department.', image: activities, path: '/academics/department-of-arts/activities' },
-  { name: 'Seminars/ Corporate Connect', description: 'Industry seminars and guest talks connecting students with the corporate world.', image: facultyPublications, path: '/academics/department-of-arts/seminars-and-corporate-connect' },
+  { name: 'Conference / Workshop / Exhibitions', description: 'Conferences, workshops and exhibitions organised by the department.', image: activities, path: '/academics/department-of-arts/activities' },
+  { name: 'Seminars / Corporate Connect', description: 'Industry seminars and guest talks connecting students with the corporate world.', image: facultyPublications, path: '/academics/department-of-arts/seminars-and-corporate-connect' },
   { name: 'Events and Activities', description: 'Department events, activities and photo highlights.', image: eventsAndActivities, path: '/academics/department-of-arts/events-and-activities' },
 ];
 
@@ -52,6 +53,16 @@ export default function DepartmentOfArtsPage() {
       departmentName="Department of Arts"
       breadcrumbs={[{ label: 'Department of Arts' }]}
       bannerImage={departmentBanner}
+      aboutFacility={{
+        image: CAMPUS_HERO_IMAGES.seminarHall,
+        title: 'Acoustic Seminar Hall',
+        tag: 'Campus Facility',
+      }}
+      visionFacility={{
+        image: CAMPUS_HERO_IMAGES.chavaraHall,
+        title: 'Chavara Hall Auditorium',
+        tag: 'Auditorium',
+      }}
       programmes={PROGRAMMES}
       aboutParagraphs={ABOUT_PARAGRAPHS}
       vision="To foster intellectually curious, socially responsible and compassionate individuals through the study of language, literature and human behaviour."
