@@ -81,7 +81,7 @@ const CPCG_TEAM = [
 function AboutTab() {
   return (
     <>
-      <div className="max-w-3xl">
+      <div>
         <h2>Centre for Placement &amp; Career Guidance (CPCG)</h2>
         <p className="mt-4 text-cc-text-body">
           The Centre for Placement and Career Guidance (CPCG) at Christ College Pune serves as the central
@@ -107,7 +107,7 @@ function AboutTab() {
         ))}
       </div>
 
-      <div className="mt-10 max-w-3xl">
+      <div className="mt-10">
         <h2>Key Objectives</h2>
         <ul className="mt-4 flex flex-col gap-2.5">
           {OBJECTIVES.map((item) => (
@@ -124,7 +124,7 @@ function AboutTab() {
 
 function ProcessTab() {
   return (
-    <div className="max-w-3xl">
+    <div>
       <h2>Placement Process &amp; Policy</h2>
       <p className="mt-4 text-cc-text-body">
         CPCG follows a structured, transparent, and student-centric placement protocol designed to provide
@@ -167,7 +167,7 @@ function ProcessTab() {
 function RecruitersTab() {
   return (
     <div>
-      <div className="max-w-3xl">
+      <div>
         <h2>Prominent Corporate Partners &amp; Recruiters</h2>
         <p className="mt-4 text-cc-text-body">
           Christ College Pune has built enduring recruitment associations with leading multinational corporations,
@@ -186,7 +186,7 @@ function RecruitersTab() {
         ))}
       </div>
 
-      <div className="mt-12 max-w-3xl rounded-cc-lg border border-cc-primary/20 bg-cc-primary/5 p-6">
+      <div className="mt-12 rounded-cc-lg border border-cc-primary/20 bg-cc-primary/5 p-6">
         <h3 className="text-base font-bold text-cc-primary">Industry Exposure &amp; Internships</h3>
         <p className="mt-2 text-sm leading-relaxed text-cc-text-body">
           Along with final placements, CPCG actively coordinates summer and semester internships, giving students
@@ -199,7 +199,7 @@ function RecruitersTab() {
 
 function TeamTab() {
   return (
-    <div className="max-w-3xl">
+    <div>
       <h2>CPCG Team &amp; Contact</h2>
       <p className="mt-4 text-cc-text-body">
         The Placement Cell is managed by dedicated faculty coordinators and student placement representatives

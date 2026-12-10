@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import PageHeader from '../../components/PageHeader';
 import Seo from '../../components/Seo';
+import CentreHeroCard from '../../components/CentreHeroCard';
 import CentreVisionMission from '../../components/CentreVisionMission';
 import { VideoIcon, BuildingIcon } from '../../components/icons';
 import logo from '../../assets/images/7-centres-and-cells-clubs-and-societies/logo.jpg';
@@ -38,30 +39,15 @@ export default function ClubsAndSocieties() {
       />
       <PageHeader breadcrumbs={[{ label: 'Centres & Cells' }, { label: 'Clubs & Societies' }]} />
 
-      {/* Hero */}
-      <motion.div
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45, ease: [0.4, 0, 0.2, 1] }}
-        className="relative overflow-hidden"
-      >
-        <div className="relative flex min-h-[240px] items-end sm:min-h-[300px]">
-          <img src={logo} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-t from-cc-primary-deeper/95 via-cc-primary-deeper/70 to-cc-primary-deeper/30" />
+      <CentreHeroCard
+        title="Clubs & Societies"
+        tagline="Explore, Create, Belong"
+        logo={logo}
+        logoCover
+      />
 
-          <div className="relative z-10 mx-auto w-full max-w-[1200px] px-6 py-10 sm:py-12">
-            <h1 className="text-4xl font-extrabold tracking-tight text-white drop-shadow-sm sm:text-5xl">
-              Clubs &amp; Societies
-            </h1>
-            <p className="mt-2 max-w-2xl text-sm font-semibold uppercase tracking-wide text-cc-gold sm:text-base">
-              Explore, Create, Belong
-            </p>
-          </div>
-        </div>
-      </motion.div>
-
-      <section className="mx-auto max-w-[1200px] px-6 py-16">
-        <div className="max-w-3xl">
+      <section className="mx-auto max-w-[1200px] px-6 py-10 sm:py-12">
+        <div>
           <h2>About Clubs &amp; Societies</h2>
           <p className="mt-4 text-cc-text-body leading-relaxed">
             Clubs and Societies at Christ College, Pune, offer a vibrant, student-driven

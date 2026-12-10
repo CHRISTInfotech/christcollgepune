@@ -2,7 +2,7 @@ import TabbedContentPage from '../../components/TabbedContentPage';
 import ImageCarousel from '../../components/ImageCarousel';
 import CentreVisionMission from '../../components/CentreVisionMission';
 import { DownloadIcon, CompassIcon, CheckCircleIcon, UsersIcon } from '../../components/icons';
-import banner from '../../assets/images/centres_banners/equal_opportunity_banner.jpg';
+import eocLogo from '../../assets/centres/thumbs/equal_opportunity_cell.jpg';
 import equalOpportunityCellPdf from '../../assets/studentlife/cells/Equal Opportunity Cell.pdf';
 import bridgingTheGap1 from '../../assets/images/gallery/bridging-the-gap-eoc/1.jpg';
 import bridgingTheGap2 from '../../assets/images/gallery/bridging-the-gap-eoc/2.jpg';
@@ -41,13 +41,13 @@ function HomeTab() {
   return (
     <>
       <h2>About the Cell</h2>
-      <p className="mt-4 max-w-3xl text-cc-text-body leading-relaxed">
+      <p className="mt-4 text-cc-text-body leading-relaxed">
         The <strong>Equal Opportunity Cell (EOC)</strong> functions as a central coordinating body
         overseeing the activities of the SC/ST Committee and the OPEM Cell, which caters to Other
         Backward Classes (OBCs), Persons with Disabilities (PwDs), Economically Weaker Sections
         (EWS), and minority communities.
       </p>
-      <p className="mt-4 max-w-3xl text-cc-text-body leading-relaxed">
+      <p className="mt-4 text-cc-text-body leading-relaxed">
         The Cell is committed to ensuring fairness, equality, and inclusivity across the
         institution. It addresses students&rsquo; concerns and works towards ensuring that
         individuals from disadvantaged and minority communities receive equal opportunities in
@@ -170,8 +170,8 @@ export default function EqualOpportunityCell({ initialTab = 'home' }) {
       breadcrumbSection="Centres & Cells"
       description="The Equal Opportunity Cell at Christ College, Pune promotes diversity, equity and inclusion, safeguarding the interests of minority-group students, teaching and non-teaching staff on campus."
       tagline="Diversity • Equity • Inclusion"
-      bannerImage={banner}
-      bannerAlt="Equal Opportunity Cell"
+      logo={eocLogo}
+      logoCover
       initialTab={initialTab}
       tabs={[
         { key: 'home', label: 'About', render: () => <HomeTab /> },

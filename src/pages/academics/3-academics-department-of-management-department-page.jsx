@@ -1,6 +1,6 @@
 import DepartmentTemplate from '../../components/DepartmentTemplate';
 import { CAMPUS_HERO_IMAGES } from '../../data/campusSpaces';
-import departmentBanner from '../../assets/images/3-academics-department-of-management-department-page/department-banner.jpg';
+import departmentBanner from '../../assets/images/gallery/marketing-conclave-marketing-5-0/1.jpg';
 import hodDeepaSujith from '../../assets/images/3-academics-department-of-management-department-page/hod-deepa-sujith.png';
 import fiesta from '../../assets/images/gallery/fiesta-2026/3.jpg';
 import ccma from '../../assets/images/gallery/ai-logic-hunt-2026/2.jpg';
@@ -44,6 +44,7 @@ export default function DepartmentOfManagementPage() {
       departmentName="Department of Management"
       breadcrumbs={[{ label: 'Department of Management' }]}
       bannerImage={departmentBanner}
+      coursesBgImage={CAMPUS_HERO_IMAGES.multipurposeHall}
       aboutFacility={{
         image: CAMPUS_HERO_IMAGES.leadershipCentre,
         title: 'Leadership Development Centre',

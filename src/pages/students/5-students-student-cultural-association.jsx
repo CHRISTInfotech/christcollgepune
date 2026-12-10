@@ -3,7 +3,7 @@ import ImageCarousel from '../../components/ImageCarousel';
 import CentreVisionMission from '../../components/CentreVisionMission';
 import { CampusGalleryGrid } from '../../components/CampusShowcase';
 import { UsersIcon, CompassIcon, AwardIcon } from '../../components/icons';
-import scaBanner from '../../assets/images/5-students-student-cultural-association/sca-banner.png';
+import scaLogo from '../../assets/centres/thumbs/student_cultural_association.png';
 import { CAMPUS_HERO_IMAGES } from '../../data/campusSpaces';
 import aaghaz1 from '../../assets/images/gallery/aaghaz-2026/1.jpg';
 import aaghaz2 from '../../assets/images/gallery/aaghaz-2026/2.jpg';
@@ -185,7 +185,7 @@ const SCA_VENUES = [
 function HomeTab() {
   return (
     <>
-      <div className="max-w-3xl">
+      <div>
         <h2>About SCA</h2>
         <p className="mt-4 text-cc-text-body">
           The Student Cultural Association (SCA) serves as a platform dedicated to fostering
@@ -234,7 +234,7 @@ function HomeTab() {
 
 function WhoAreWeTab() {
   return (
-    <div className="max-w-3xl">
+    <div>
       <h2>Who Are We</h2>
       <p className="mt-4 text-cc-text-body">
         Consisting of the volunteer body and the College teams of dance, music, theater and
@@ -262,7 +262,7 @@ function WhoAreWeTab() {
 function WhatWeDoTab() {
   return (
     <div>
-      <div className="max-w-3xl">
+      <div>
         <h2>What We Do</h2>
         <p className="mt-4 text-cc-text-body">
           The Student Cultural Association has set a benchmark in keeping the campus abuzz and
@@ -310,7 +310,7 @@ function WhatWeDoTab() {
 
 function WingsTab() {
   return (
-    <div className="max-w-3xl">
+    <div>
       <h2>Volunteer Body</h2>
       <dl className="mt-6 flex flex-col divide-y divide-cc-gray-200">
         {WINGS.map((wing) => (
@@ -330,8 +330,9 @@ export default function StudentCulturalAssociation({ initialTab = 'home' }) {
       pageTitle="Student Cultural Association"
       breadcrumbSection="Centres & Cells"
       description="The Student Cultural Association (SCA) at Christ College, Pune is a platform for holistic development through dance, music, literature and theatre — who they are, what they do, and their volunteer wings."
-      bannerImage={scaBanner}
-      bannerAlt="Students performing on stage at a Student Cultural Association event"
+      tagline="Artistic Expression & Cultural Excellence"
+      logo={scaLogo}
+      logoCover
       initialTab={initialTab}
       tabs={[
         { key: 'home', label: 'Home', render: () => <HomeTab /> },

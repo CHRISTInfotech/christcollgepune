@@ -164,7 +164,7 @@ export default function CentresIndex() {
       </motion.div>
 
       <section className="mx-auto max-w-[1200px] px-6 py-16">
-        <p className="max-w-3xl text-cc-text-body leading-relaxed">
+        <p className="text-cc-text-body leading-relaxed">
           Christ College, Pune hosts a wide network of centres, cells and committees supporting
           academics, research, student welfare and campus life. Search or filter the directory
           below to find what you need.

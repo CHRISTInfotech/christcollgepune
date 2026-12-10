@@ -123,7 +123,7 @@ const CLUBS = [
 function OverviewTab() {
   return (
     <>
-      <div className="max-w-3xl">
+      <div>
         <h2>Co-curricular &amp; Cultural Life</h2>
         <p className="mt-4 text-cc-text-body">
           At Christ College Pune, co-curricular engagement is central to our philosophy of holistic education.
@@ -160,7 +160,7 @@ function OverviewTab() {
 function FestsTab() {
   return (
     <div>
-      <div className="max-w-3xl">
+      <div>
         <h2>Flagship Cultural Events &amp; Festivals</h2>
         <p className="mt-4 text-cc-text-body">
           Explore the annual festivals organized by our students that define the Christite spirit and cultural energy.
@@ -187,7 +187,7 @@ function FestsTab() {
 
 function ClubsTab() {
   return (
-    <div className="max-w-3xl">
+    <div>
       <h2>Cultural Clubs &amp; Societies</h2>
       <p className="mt-4 text-cc-text-body">
         Students have the opportunity to join specialized artistic clubs to hone their passions under the guidance

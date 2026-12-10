@@ -2,6 +2,7 @@ import TabbedContentPage from '../../components/TabbedContentPage';
 import ImageCarousel from '../../components/ImageCarousel';
 import CentreVisionMission from '../../components/CentreVisionMission';
 import { AwardIcon, CompassIcon, UsersIcon } from '../../components/icons';
+import scholarshipLogo from '../../assets/centres/thumbs/scholarship_support_cell.jpg';
 import teamPhoto from '../../assets/images/7-centres-and-cells-scholarship-support-cell/team.jpg';
 import achieversSpotlight1 from '../../assets/images/gallery/achievers-spotlight-2026/1.jpg';
 import achieversSpotlight2 from '../../assets/images/gallery/achievers-spotlight-2026/2.jpg';
@@ -53,7 +54,7 @@ function HomeTab() {
         Scholarships &bull; Financial Assistance &bull; Student Support
       </span>
       <h2 className="mt-2">About the Cell</h2>
-      <p className="mt-4 max-w-3xl text-cc-text-body leading-relaxed">
+      <p className="mt-4 text-cc-text-body leading-relaxed">
         The <strong>Scholarship Support Cell</strong> of Christ College Pune has been consistently
         working towards creating awareness about scholarships, financial assistance schemes, and
         student support initiatives, with the objective of promoting inclusive education and
@@ -150,6 +151,9 @@ export default function ScholarshipSupportCell({ initialTab = 'home' }) {
       breadcrumbLabel="Scholarship Support Cell"
       breadcrumbSection="Centres & Cells"
       description="The Scholarship Support Cell at Christ College, Pune creates awareness about scholarships and financial assistance schemes, guiding students through application procedures and document verification."
+      tagline="Scholarships • Financial Assistance • Student Support"
+      logo={scholarshipLogo}
+      logoCover
       initialTab={initialTab}
       tabs={[
         { key: 'home', label: 'About', render: () => <HomeTab /> },

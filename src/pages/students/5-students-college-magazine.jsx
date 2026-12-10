@@ -11,8 +11,8 @@ export default function CollegeMagazine() {
       />
       <PageHeader title="College Magazine" breadcrumbs={[{ label: 'Student Life' }, { label: 'College Magazine' }]} />
 
-      <section className="mx-auto max-w-[1200px] px-6 py-16">
-        <p className="max-w-3xl text-sm text-cc-text-body">
+      <section className="mx-auto max-w-[1200px] px-6 py-10 sm:py-12">
+        <p className="text-sm text-cc-text-body">
           Read the latest edition of the Christ College, Pune college magazine, published by the
           college for its students.
         </p>

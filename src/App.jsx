@@ -8,6 +8,8 @@ import { sitemapData } from './data/routes';
 
 const StudentTestimonials = lazy(() => import('./pages/academics/StudentTestimonials'));
 const DepartmentOfArtsPage = lazy(() => import('./pages/academics/3-academics-department-of-arts-ba-department-programme-page'));
+const AllEventsPage = lazy(() => import('./pages/media-and-gallery/AllEventsPage'));
+const AllNewsPage = lazy(() => import('./pages/media-and-gallery/AllNewsPage'));
 
 // Auto-discovers real page components: every file under src/pages/{section}/{id}.jsx
 // is keyed by its filename (the sitemap row `id`) with no manual import needed —
@@ -63,6 +65,30 @@ function  App() {
             element={
               <Suspense fallback={null}>
                 <DepartmentOfArtsPage />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/events"
+            element={
+              <Suspense fallback={null}>
+                <AllEventsPage />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/news"
+            element={
+              <Suspense fallback={null}>
+                <AllNewsPage />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/news-and-events/campus-news-events/campus"
+            element={
+              <Suspense fallback={null}>
+                <AllNewsPage />
               </Suspense>
             }
           />

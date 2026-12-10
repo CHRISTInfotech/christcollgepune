@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
 import PageHeader from '../../components/PageHeader';
 import Seo from '../../components/Seo';
+import CentreHeroCard from '../../components/CentreHeroCard';
 import { CompassIcon } from '../../components/icons';
-import banner from '../../assets/images/7-centres-and-cells-nature-club/banner.jpg';
+import natureLogo from '../../assets/centres/thumbs/nature_club.png';
 
 // Activity Photos
 import imgAct1 from '../../assets/centres/nature_club/activity_1.jpg';
@@ -198,32 +198,14 @@ export default function NatureClub() {
         breadcrumbs={[{ label: 'Centres & Cells' }, { label: 'Nature Club' }]}
       />
 
-      <section className="mx-auto max-w-[1200px] px-6 pt-10">
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, ease: [0.4, 0, 0.2, 1] }}
-          className="overflow-hidden rounded-cc-lg border border-cc-gray-200 bg-cc-bg-surface shadow-cc-sm"
-        >
-          <div className="grid sm:grid-cols-[280px_1fr]">
-            <div className="h-48 sm:h-full">
-              <img src={banner} alt="" aria-hidden="true" className="h-full w-full object-cover" />
-            </div>
-            <div className="border-t border-cc-gray-200 px-6 py-8 sm:border-t-0 sm:border-l sm:px-10">
-              <div className="border-l-4 border-cc-gold pl-5">
-                <span className="block text-xs font-bold uppercase tracking-[0.15em] text-cc-primary">
-                  Environmental Stewardship • UN SDGs
-                </span>
-                <h1 className="mt-1 text-3xl font-extrabold tracking-tight text-cc-text-heading sm:text-4xl">
-                  Nature Club
-                </h1>
-              </div>
-            </div>
-          </div>
-        </motion.div>
-      </section>
+      <CentreHeroCard
+        title="Nature Club"
+        tagline="Environmental Stewardship • UN SDGs"
+        logo={natureLogo}
+        logoCover
+      />
 
-      <section className="mx-auto max-w-[1200px] px-6 py-14">
+      <section className="mx-auto max-w-[1200px] px-6 py-10 sm:py-12">
         {/* Tab Strip */}
         <div className="flex flex-wrap gap-2 border-b border-cc-gray-200 pb-4">
           {TABS.map((tab) => (

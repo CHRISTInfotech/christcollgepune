@@ -120,7 +120,7 @@ const STUDENT_EXPERIENCES = [
 function OverviewTab() {
   return (
     <>
-      <div className="max-w-3xl">
+      <div>
         <h2>Life at Christ College Pune</h2>
         <p className="mt-4 text-cc-text-body">
           At Christ College Pune, education extends far beyond traditional lecture halls. Campus life is
@@ -163,7 +163,7 @@ function FacilitiesTab() {
   return (
     <div>
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-        <div className="max-w-3xl">
+        <div>
           <h2>Campus Infrastructure &amp; Spaces</h2>
           <p className="mt-4 text-cc-text-body">
             Our purpose-built campus provides students with state-of-the-art facilities designed to enrich
@@ -187,7 +187,7 @@ function FacilitiesTab() {
 
 function StudentExperienceTab() {
   return (
-    <div className="max-w-3xl">
+    <div>
       <h2>Student Life &amp; Development</h2>
       <p className="mt-4 text-cc-text-body">
         A diverse range of extracurricular avenues, student-led initiatives, and supportive committees empower

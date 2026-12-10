@@ -1,0 +1,352 @@
+import seminarHallImg from '../assets/images/campus/seminar-hall.jpg';
+import smartRoomImg from '../assets/images/campus/smart-room.jpg';
+import chavaraHallImg from '../assets/images/campus/chavara-hall.jpg';
+import leadershipCentreImg from '../assets/images/campus/leadership-centre.jpg';
+import multipurposeHallImg from '../assets/images/campus/multipurpose-hall.jpg';
+import mainBuildingImg from '../assets/images/campus/campus-main-building.jpg';
+import campusLawnImg from '../assets/images/campus/campus-lawn.jpg';
+import technotsavImg from '../assets/images/gallery/technotsav-2026/1.jpg';
+import aimlWorkshopImg from '../assets/images/gallery/aiml-workshop-learn-build-apply/1.jpg';
+import comclaveImg from '../assets/images/gallery/comclave-26/1.jpg';
+import marketingConclaveImg from '../assets/images/gallery/marketing-conclave-marketing-5-0/1.jpg';
+import aspireExpoImg from '../assets/images/gallery/aspire-expo/1.jpg';
+import desafioImg from '../assets/images/gallery/desafio-2026/1.jpg';
+import udaanImg from '../assets/images/gallery/udaan-2026/1.jpg';
+import aarambhImg from '../assets/images/gallery/aarambh-2026/1.jpg';
+
+export const CAMPUS_EVENTS = [
+  {
+    id: 'evt-ai-data-symposium-2026',
+    slug: 'ai-and-data-science-winter-symposium',
+    title: 'Applied AI & Data Science Winter Symposium',
+    date: '2026-12-14',
+    monthBadge: 'DEC',
+    dayBadge: '14',
+    yearBadge: '2026',
+    dateRangeLabel: '14 Dec 2026',
+    time: '09:30 AM – 01:30 PM',
+    venue: 'Smart Classroom & Gallery Theatre',
+    department: 'Science',
+    category: 'Symposium',
+    status: 'upcoming',
+    image: smartRoomImg,
+    summary:
+      'Hands-on departmental symposium for BSc Computer Science, Data Science, and MSc CS students covering applied analytics and model workflows.',
+    details: [
+      'Hosted by the Department of Science and the Christ College Science Association (CCSA), this one-day symposium brings together faculty mentors, alumni engineers, and postgraduate researchers for live demonstrations on modern data pipelines and intelligent systems.',
+      'Sessions include interactive case walkthroughs inside the Smart Classroom, project pitching for TY & MSc scholars, and Q&A guidance on industry readiness and higher-education pathways.',
+    ],
+    relatedPath: '/academics/department-of-science/department-page',
+  },
+  {
+    id: 'evt-commerce-budget-forum-2026',
+    slug: 'corporate-finance-and-policy-roundtable',
+    title: 'Corporate Finance & Policy Conclave',
+    date: '2026-12-18',
+    monthBadge: 'DEC',
+    dayBadge: '18',
+    yearBadge: '2026',
+    dateRangeLabel: '18 Dec 2026',
+    time: '10:00 AM – 01:00 PM',
+    venue: 'Multipurpose Collaboration Hall',
+    department: 'Commerce',
+    category: 'Conclave',
+    status: 'upcoming',
+    image: multipurposeHallImg,
+    summary:
+      'Interactive panel and student paper presentations examining GST compliance, capital markets, and ethical accounting practices.',
+    details: [
+      'Organised by the Department of Commerce and Christ College Commerce Association (CCCA), the Corporate Finance & Policy Conclave bridges classroom theory in Cost & Works Accounting and Banking with practitioner perspectives.',
+      'BCom and MCom cohorts will collaborate across circular workshop tables on financial literacy case briefs and corporate governance scenarios.',
+    ],
+    relatedPath: '/academics/department-of-commerce/department-page',
+  },
+  {
+    id: 'evt-humanities-literary-colloquium-2027',
+    slug: 'interdisciplinary-humanities-and-psychology-colloquium',
+    title: 'Interdisciplinary Humanities & Psychology Colloquium',
+    date: '2027-01-09',
+    monthBadge: 'JAN',
+    dayBadge: '09',
+    yearBadge: '2027',
+    dateRangeLabel: '09 Jan 2027',
+    time: '10:30 AM – 03:30 PM',
+    venue: 'Acoustic Seminar Hall',
+    department: 'Arts',
+    category: 'Colloquium',
+    status: 'upcoming',
+    image: seminarHallImg,
+    summary:
+      'NEP-aligned multidisciplinary dialogue uniting BA Economics, English Literature, and Psychology scholars on human-centred futures.',
+    details: [
+      'Curated by the Department of Arts and Christ College Arts Association (CCAA), this colloquium invites undergraduate papers, reflective essays, and thematic poster exhibits linking literary criticism, behavioural insights, and socio-economic development.',
+      'Highlighted student contributions will be showcased in the department student journal and campus exhibition corridor.',
+    ],
+    relatedPath: '/academics/department-of-arts/ba-department-programme-page',
+  },
+  {
+    id: 'evt-management-campus2corporate-2027',
+    slug: 'leadership-and-campus-to-corporate-summit',
+    title: 'Leadership & Campus2Corporate Connect Summit',
+    date: '2027-01-23',
+    monthBadge: 'JAN',
+    dayBadge: '23',
+    yearBadge: '2027',
+    dateRangeLabel: '23 Jan 2027',
+    time: '09:30 AM – 04:00 PM',
+    venue: 'Leadership Development Centre',
+    department: 'Management',
+    category: 'Summit',
+    status: 'upcoming',
+    image: leadershipCentreImg,
+    summary:
+      'Executive interaction, mock assessment panels, and industry mentoring for BBA, BBA (IB), and BBA (CA) students.',
+    details: [
+      'Presented jointly by the Department of Management (CCMA) and the Centre for Placement & Career Guidance (CPCG), this full-day summit prepares graduating students for corporate interviews, international trade workflows, and entrepreneurial ventures.',
+      'Visiting HR leaders and management alumni lead group discussions, resume clinics, and live business case critiques.',
+    ],
+    relatedPath: '/academics/department-of-management/department-page',
+  },
+  {
+    id: 'evt-iqac-research-workshop-2027',
+    slug: 'iqac-faculty-and-student-research-methodology-clinic',
+    title: 'IQAC Research Methodology & Publication Clinic',
+    date: '2027-01-30',
+    monthBadge: 'JAN',
+    dayBadge: '30',
+    yearBadge: '2027',
+    dateRangeLabel: '30 Jan 2027',
+    time: '10:00 AM – 02:00 PM',
+    venue: 'Acoustic Seminar Hall',
+    department: 'IQAC & Research',
+    category: 'Workshop',
+    status: 'upcoming',
+    image: aimlWorkshopImg,
+    summary:
+      'Capacity-building session on peer-reviewed academic writing, IPR awareness, and NEP research project structuring.',
+    details: [
+      'Conducted by the Internal Quality Assurance Cell (IQAC) alongside the Research Cell and Intellectual Property Rights Cell, this clinic guides undergraduate honours students and faculty contributors toward ethical citation and manuscript preparation.',
+      'Participants receive practical templates for survey design, statistical validation, and institutional research documentation.',
+    ],
+    relatedPath: '/naac-iqac/iqac/about-iqac',
+  },
+  {
+    id: 'evt-chavara-cultural-showcase-2027',
+    slug: 'annual-arts-and-cultural-expression-showcase',
+    title: 'Chavara Hall Annual Cultural & Heritage Showcase',
+    date: '2027-02-06',
+    monthBadge: 'FEB',
+    dayBadge: '06',
+    yearBadge: '2027',
+    dateRangeLabel: '06 Feb 2027',
+    time: '11:00 AM – 05:00 PM',
+    venue: 'Chavara Hall Auditorium',
+    department: 'College Wide',
+    category: 'Cultural',
+    status: 'upcoming',
+    image: chavaraHallImg,
+    summary:
+      'Inter-departmental showcase of classical dance, theatre, choir performances, and creative expression coordinated by the SCA.',
+    details: [
+      'Organised with the Student Cultural Association (SCA) and Student Council, the showcase celebrates artistic talent across all four academic departments in Chavara Hall Auditorium.',
+      'Selected ensembles will also represent Christ College Pune at Savitribai Phule Pune University (SPPU) inter-collegiate cultural competitions.',
+    ],
+    relatedPath: '/students/student-cultural-association',
+  },
+  {
+    id: 'evt-technotsav-2026',
+    slug: 'technotsav-2026-annual-tech-fest',
+    title: 'Technotsav 2026 — Annual Science & Tech Fest',
+    date: '2026-10-16',
+    monthBadge: 'OCT',
+    dayBadge: '16',
+    yearBadge: '2026',
+    dateRangeLabel: '16 Oct 2026',
+    time: '09:00 AM – 04:30 PM',
+    venue: 'Computer Science Labs & Chavara Hall',
+    department: 'Science',
+    category: 'Fest',
+    status: 'recent',
+    image: technotsavImg,
+    summary:
+      'Inter-collegiate coding challenges, UI/UX sprints, IT quizzes, and project exhibitions hosted by the Department of Science.',
+    details: [
+      'Technotsav 2026 welcomed student teams from Pune colleges for full-day hack-sprints, debugging challenges, and live software demonstrations.',
+      'Winners were felicitated at Chavara Hall by department faculty and industry judges.',
+    ],
+    gallerySlug: 'technotsav-2026',
+    relatedPath: '/media-and-gallery/gallery?event=technotsav-2026',
+  },
+  {
+    id: 'evt-marketing-conclave-2026',
+    slug: 'marketing-conclave-marketing-5-0',
+    title: 'Marketing Conclave 5.0 — AI, Technology & Human Connection',
+    date: '2026-09-26',
+    monthBadge: 'SEP',
+    dayBadge: '26',
+    yearBadge: '2026',
+    dateRangeLabel: '26 Sep 2026',
+    time: '09:30 AM – 03:00 PM',
+    venue: 'Acoustic Seminar Hall',
+    department: 'Management',
+    category: 'Conclave',
+    status: 'recent',
+    image: marketingConclaveImg,
+    summary:
+      'Corporate leaders joined Management students for keynote sessions examining omnichannel strategy and AI-enabled brand storytelling.',
+    details: [
+      'Marketing Conclave 5.0 featured senior industry practitioners discussing how human empathy remains central alongside generative AI and automation.',
+      'Students engaged in live Q&A rounds and strategy pitch critiques with guest panellists.',
+    ],
+    gallerySlug: 'marketing-conclave-marketing-5-0',
+    relatedPath: '/media-and-gallery/gallery?event=marketing-conclave-marketing-5-0',
+  },
+];
+
+export const CAMPUS_NEWS = [
+  {
+    id: 'news-admissions-2026-27',
+    slug: 'ug-pg-admissions-2026-27-academic-session',
+    title: 'Admissions Open for UG & PG Programmes (Academic Year 2026–27)',
+    date: '2026-12-08',
+    displayDate: 'Tue, Dec 08, 2026',
+    category: 'Admissions',
+    department: 'College Wide',
+    image: mainBuildingImg,
+    summary:
+      'Applications are invited for BCom, MCom, BSc Computer Science, BSc Data Science, MSc Computer Science, BA (Economics, English, Psychology), BBA, BBA-IB, and BBA-CA under the NEP 2020 framework of Savitribai Phule Pune University.',
+    paragraphs: [
+      'Christ College, Pune (managed by Carmel Vidya Bhavan Trust and accredited by NAAC with A+ Grade, CGPA 3.39) announces the admission schedule for Undergraduate and Postgraduate programmes for the 2026–27 academic session.',
+      'All undergraduate degree programmes follow Savitribai Phule Pune University (SPPU) Choice-Based Credit and National Education Policy (NEP) guidelines, combining core disciplinary depth with skill-enhancement courses, internships, and experiential projects.',
+      'Prospective applicants can review detailed eligibility criteria, merit list instructions, and enquiry support directly from the Admissions Helpdesk and respective academic department pages.',
+    ],
+    actionLabel: 'View Application Instructions',
+    actionPath: '/admissions/online-application-instructions',
+  },
+  {
+    id: 'news-naac-accreditation',
+    slug: 'naac-a-plus-grade-academic-excellence',
+    title: "Christ College Pune Sustains NAAC 'A+' Grade Accreditation Excellence",
+    date: '2026-12-02',
+    displayDate: 'Wed, Dec 02, 2026',
+    category: 'Accreditation',
+    department: 'College Wide',
+    image: campusLawnImg,
+    summary:
+      'With a CGPA of 3.39 on a 4-point scale, the institution continues strengthening outcome-based learning, ICT-enabled classrooms, and student research.',
+    paragraphs: [
+      'Re-accredited with an A+ Grade (CGPA 3.39) by the National Assessment and Accreditation Council (NAAC), Christ College, Pune continues to expand its academic infrastructure, smart classrooms, and digital learning ecosystems.',
+      'Through IQAC quality initiatives, interdisciplinary value-added certificates, and dedicated student support cells, the campus maintains a transparent, learner-centric culture in Pune.',
+    ],
+    actionLabel: 'Explore NAAC & IQAC',
+    actionPath: '/naac-iqac/naac-accreditation/naac-certificate-cycle-2',
+  },
+  {
+    id: 'news-cpcg-placement-season',
+    slug: 'cpcg-campus-placement-and-career-readiness-2026',
+    title: 'CPCG Launches Focused Corporate Readiness & Placement Drives for 2026–27',
+    date: '2026-11-24',
+    displayDate: 'Tue, Nov 24, 2026',
+    category: 'Placements',
+    department: 'Management',
+    image: leadershipCentreImg,
+    summary:
+      'The Centre for Placement & Career Guidance (CPCG) kicks off aptitude bootcamps, mock interviews inside the Leadership Development Centre, and recruiter connect sessions.',
+    paragraphs: [
+      'Final-year students across Commerce, Science, Arts, and Management are participating in structured pre-placement training modules coordinated by the Centre for Placement & Career Guidance (CPCG).',
+      'Workshops cover technical problem-solving, financial analytics case studies, executive communication, and one-on-one portfolio reviews hosted in the Leadership Development Centre and Multipurpose Hall.',
+    ],
+    actionLabel: 'Visit Placement Cell',
+    actionPath: '/students/placement-and-career-guidance',
+  },
+  {
+    id: 'news-comclave-desafio-recap',
+    slug: 'commerce-department-hosts-comclave-and-desafio-2026',
+    title: "Commerce Cohort Shines at Comclave '26 & DeSafio Inter-Collegiate Fest",
+    date: '2026-11-12',
+    displayDate: 'Thu, Nov 12, 2026',
+    category: 'Academics',
+    department: 'Commerce',
+    image: comclaveImg,
+    summary:
+      'Students demonstrated analytical acumen in stock-market simulations, business plan pitches, and Union Budget policy analysis sessions.',
+    paragraphs: [
+      "Hosted by the Department of Commerce, Comclave '26 and DeSafio 2026 brought together enterprising student teams for high-energy finance simulations, ethical dilemma debates, and entrepreneurial showcases.",
+      'Faculty coordinators highlighted the strong teamwork between BCom and MCom scholars throughout the academic fest cycle.',
+    ],
+    actionLabel: 'View Event Gallery',
+    actionPath: '/media-and-gallery/gallery?event=comclave-26',
+  },
+  {
+    id: 'news-science-ai-ml-workshop',
+    slug: 'science-department-ai-ml-learn-build-apply',
+    title: 'Department of Science Conducts Intensive "AI & ML: Learn, Build, Apply" Series',
+    date: '2026-10-28',
+    displayDate: 'Wed, Oct 28, 2026',
+    category: 'Workshops & Seminars',
+    department: 'Science',
+    image: aarambhImg,
+    summary:
+      'BSc Computer Science, Data Science, and MSc scholars completed hands-on neural modelling and practical Python workshops.',
+    paragraphs: [
+      'Designed around project-based learning, the AI & ML workshop series guided students from foundational statistical intuition to deployable mini-projects.',
+      'Sessions were conducted across the Acoustic Seminar Hall and Smart Classroom with peer mentoring from postgraduate researchers.',
+    ],
+    actionLabel: 'Explore Dept. of Science',
+    actionPath: '/academics/department-of-science/department-page',
+  },
+  {
+    id: 'news-arts-aspire-udaan',
+    slug: 'arts-department-aspire-expo-and-udaan-2026',
+    title: 'Department of Arts Celebrates Multidisciplinary Inquiry at Aspire Expo & Udaan',
+    date: '2026-10-15',
+    displayDate: 'Thu, Oct 15, 2026',
+    category: 'Student Life',
+    department: 'Arts',
+    image: aspireExpoImg,
+    summary:
+      'BA English, Psychology, and Economics students curated creative visual boards, behavioural exhibits, and cultural stage performances.',
+    paragraphs: [
+      'Students of the Department of Arts transformed campus corridors and Chavara Hall into lively spaces for critical inquiry, storytelling, and creative expression during Aspire Expo and Udaan 2026.',
+      'Faculty appreciated how learners connected classroom concepts in psychology, literature, and economics to real community themes.',
+    ],
+    actionLabel: 'Explore Dept. of Arts',
+    actionPath: '/academics/department-of-arts/ba-department-programme-page',
+  },
+  {
+    id: 'news-commerce-desafio-pitch',
+    slug: 'student-innovation-case-study-entrepreneurship',
+    title: 'From Case Studies to Entrepreneurship: Interactive Business Clinic Held on Campus',
+    date: '2026-10-04',
+    displayDate: 'Sun, Oct 04, 2026',
+    category: 'Academics',
+    department: 'Commerce',
+    image: desafioImg,
+    summary:
+      'Commerce and Management students collaborated on early-stage venture feasibility canvases and digital cost-modelling exercises.',
+    paragraphs: [
+      'Cross-departmental teams analysed real business case studies and presented lean financial projections in front of faculty mentors and entrepreneurship cell coordinators.',
+      'Selected student concepts continue receiving guidance through the Nirmiti Start-Up & Innovation Centre.',
+    ],
+    actionLabel: 'Visit Innovation Centre',
+    actionPath: '/centres-and-cells/nirmiti-start-up-and-innovation-centre',
+  },
+  {
+    id: 'news-udaan-cultural-spotlight',
+    slug: 'cultural-excellence-and-student-club-initiatives-2026',
+    title: 'Cultural Associations & Student Council Showcase Talent Across Annual Campus Fests',
+    date: '2026-09-18',
+    displayDate: 'Fri, Sep 18, 2026',
+    category: 'Student Life',
+    department: 'Arts',
+    image: udaanImg,
+    summary:
+      'Student performers, debaters, and organizers delivered memorable showcases spanning classical arts, theatre, and social outreach.',
+    paragraphs: [
+      'Through collaborative planning by the Student Council (SC) and Student Cultural Association (SCA), Christites celebrated cultural heritage alongside academic rigour.',
+      'Full photo collections from annual cultural celebrations are available inside the official campus Media Gallery.',
+    ],
+    actionLabel: 'Open Photo Gallery',
+    actionPath: '/media-and-gallery/gallery',
+  },
+];

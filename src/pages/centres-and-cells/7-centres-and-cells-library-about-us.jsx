@@ -1,4 +1,5 @@
 import TabbedContentPage from '../../components/TabbedContentPage';
+import libraryLogo from '../../assets/centres/thumbs/library.png';
 
 const RULES_SECTIONS = [
   {
@@ -326,6 +327,9 @@ export default function LibraryAboutUs({ initialTab = 'home' }) {
       breadcrumbLabel="Library"
       breadcrumbSection="Centres & Cells"
       description="The Christ College, Pune Library occupies 1975 sq. ft. on the 3rd floor, featuring 9488+ books, N-List digital databases, periodicals, and comprehensive student support services."
+      tagline="Books, Journals & Digital Knowledge Resources"
+      logo={libraryLogo}
+      logoCover
       initialTab={initialTab}
       tabs={[
         { key: 'home', label: 'Home', render: (goToTab) => <HomeTab goToTab={goToTab} /> },

@@ -33,7 +33,7 @@ export default function NationalServiceSchemeNssIndexVariant() {
           className="w-full rounded-cc-lg border border-cc-gray-200 object-cover shadow-cc-sm"
         />
 
-        <div className="mt-10 max-w-2xl">
+        <div className="mt-10">
           <span className="mb-2 inline-block text-sm font-semibold uppercase tracking-wide text-cc-primary">
             Motto: &ldquo;Unity and Discipline&rdquo;
           </span>

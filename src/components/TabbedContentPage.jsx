@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import PageHeader from './PageHeader';
 import Seo from './Seo';
+import CentreHeroCard from './CentreHeroCard';
 
 /**
  * Shared shell for Student Life pages that present their content as tabs
@@ -28,6 +29,9 @@ export default function TabbedContentPage({
   breadcrumbSection = 'Student Life',
   bannerImage,
   bannerAlt,
+  logo,
+  logoCover = false,
+  logoMonogram,
   tabs,
   initialTab,
 }) {
@@ -72,44 +76,17 @@ export default function TabbedContentPage({
       )}
 
       {isCentre && (
-        <section className="mx-auto max-w-[1200px] px-6 pt-10">
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, ease: [0.4, 0, 0.2, 1] }}
-            className="overflow-hidden rounded-cc-lg border border-cc-gray-200 bg-cc-bg-surface shadow-cc-sm"
-          >
-            <div className={`grid ${bannerImage ? 'sm:grid-cols-[280px_1fr]' : ''}`}>
-              {bannerImage ? (
-                <div className="h-48 sm:h-full">
-                  <img src={bannerImage} alt={bannerAlt ?? ''} aria-hidden={!bannerAlt} className="h-full w-full object-cover" />
-                </div>
-              ) : null}
-
-              <div className={`relative overflow-hidden ${bannerImage ? 'border-t border-cc-gray-200 sm:border-t-0 sm:border-l' : ''} border-cc-gray-200 px-6 py-8 sm:px-10`}>
-                {!bannerImage && (
-                  <>
-                    <div className="pointer-events-none absolute -right-10 -top-14 h-40 w-40 rounded-full bg-cc-primary/5" aria-hidden="true" />
-                    <div className="pointer-events-none absolute right-16 bottom-0 h-20 w-20 rounded-full bg-cc-primary/5" aria-hidden="true" />
-                  </>
-                )}
-                <div className="relative border-l-4 border-cc-gold pl-5">
-                  {tagline && (
-                    <span className="block text-xs font-bold uppercase tracking-[0.15em] text-cc-primary">
-                      {tagline}
-                    </span>
-                  )}
-                  <h1 className="mt-1 text-3xl font-extrabold tracking-tight text-cc-text-heading sm:text-4xl">
-                    {pageTitle}
-                  </h1>
-                </div>
-              </div>
-            </div>
-          </motion.div>
-        </section>
+        <CentreHeroCard
+          title={pageTitle}
+          tagline={tagline}
+          logo={logo}
+          logoAlt={bannerAlt}
+          logoCover={logoCover}
+          monogram={logoMonogram}
+        />
       )}
 
-      <section className="mx-auto max-w-[1200px] px-6 py-16">
+      <section className="mx-auto max-w-[1200px] px-6 py-10 sm:py-12">
         <div className="flex flex-wrap gap-3 border-b border-cc-gray-200 pb-1">
           {tabs.map((tab) => (
             <button
@@ -128,7 +105,7 @@ export default function TabbedContentPage({
           ))}
         </div>
 
-        <div className="mt-10">{active.render(setActiveKey)}</div>
+        <div className="mt-7">{active.render(setActiveKey)}</div>
       </section>
     </>
   );

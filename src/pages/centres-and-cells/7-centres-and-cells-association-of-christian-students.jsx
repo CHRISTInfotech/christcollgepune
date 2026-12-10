@@ -35,12 +35,12 @@ function HomeTab() {
   return (
     <>
       <h2>About ACS</h2>
-      <p className="mt-4 max-w-3xl text-cc-text-body">
+      <p className="mt-4 text-cc-text-body leading-relaxed">
         The Association of Christian Students (ACS) at Christ College Pune is a faith-based student
         association dedicated to nurturing spiritual growth, promoting Christian values, and fostering
         unity, love, and service among students.
       </p>
-      <p className="mt-4 max-w-3xl text-cc-text-body">
+      <p className="mt-4 text-cc-text-body leading-relaxed">
         Inspired by the teachings of Jesus Christ, ACS provides a platform for students to strengthen
         their faith, develop leadership qualities, and actively participate in spiritual and social
         activities. Through prayer, fellowship, worship, and community service, the association
@@ -92,6 +92,8 @@ export default function AssociationOfChristianStudents({ initialTab = 'home' }) 
       breadcrumbLabel="Association of Christian Students"
       breadcrumbSection="Centres & Cells"
       description="The Association of Christian Students (ACS) at Christ College, Pune is a faith-based student association nurturing spiritual growth, Christian values, and unity, love and service among students."
+      tagline="Faith, Fellowship & Community Service"
+      logoMonogram="ACS"
       initialTab={initialTab}
       tabs={[
         { key: 'home', label: 'About', render: () => <HomeTab /> },

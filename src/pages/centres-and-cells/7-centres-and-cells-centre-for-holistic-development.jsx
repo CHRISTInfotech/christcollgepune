@@ -2,7 +2,7 @@ import TabbedContentPage from '../../components/TabbedContentPage';
 import ImageCarousel from '../../components/ImageCarousel';
 import CentreVisionMission from '../../components/CentreVisionMission';
 import { EnvelopeIcon, UsersIcon } from '../../components/icons';
-import chdBanner from '../../assets/images/7-centres-and-cells-centre-for-holistic-development/chd-banner.jpg';
+import chdLogo from '../../assets/centres/thumbs/centre_for_holistic_development.png';
 import lijiTony from '../../assets/images/2-about-us-administration/staff/liji-tony.png';
 import christieCouture1 from '../../assets/images/gallery/christie-couture/1.jpg';
 import christieCouture2 from '../../assets/images/gallery/christie-couture/2.jpg';
@@ -133,7 +133,7 @@ const ACTIVITIES_LIST = [
 function AboutTab() {
   return (
     <div className="space-y-10">
-      <div className="max-w-3xl">
+      <div>
         <p className="text-cc-text-body">
           The Centre for Holistic Development (CHD) is an integral part of Christ College
           Pune&rsquo;s commitment to nurturing well-rounded individuals. Recognising that
@@ -281,12 +281,12 @@ function CounsellorTab() {
 
 function ActivitiesServicesTab() {
   return (
-    <div className="max-w-3xl">
+    <div>
       <p className="text-cc-text-body leading-relaxed">
         The Centre for Holistic Development at Christ College Pune is essential in fostering an atmosphere where students can succeed intellectually, emotionally, and interpersonally. Its duties include providing a wide range of services geared toward improving students' general wellbeing and mental health throughout their academic careers.
       </p>
 
-      <div className="mt-8 flex flex-col gap-6">
+      <div className="mt-8 grid gap-6 md:grid-cols-2">
         {ACTIVITIES_LIST.map((section) => (
           <div key={section.title} className="rounded-cc-md border border-cc-gray-200 bg-cc-bg-surface p-5 shadow-sm">
             <h3 className="text-cc-primary uppercase tracking-wide text-sm font-semibold">{section.title}</h3>
@@ -307,7 +307,7 @@ function ActivitiesServicesTab() {
 
 function MajorActivitiesTab() {
   return (
-    <div className="max-w-3xl">
+    <div>
       <h3 className="text-cc-primary uppercase tracking-wide text-sm font-semibold">Mandalaescape</h3>
       <p className="mt-3 text-cc-text-body">
         The Centre for Holistic Development organized the very first event named <strong>MANDALAESCAPE</strong>. It was a 3-day event from 22nd August to 24th August. As we wanted to cater to the needs of students of all 4 departments, the event was planned for 3 days, each day on each floor. More than 300 students participated in the event. Through Mandala, students could explore the therapeutic aspects of art, colors, and patterns.
@@ -346,8 +346,8 @@ export default function CentreForHolisticDevelopment({ initialTab = 'about' }) {
       breadcrumbSection="Centres & Cells"
       description="The Centre for Holistic Development at Christ College, Pune offers counselling and support for students' personal, academic and emotional well-being, nurturing mind, body and spirit."
       tagline="Embrace Growth, Ignite Brilliance"
-      bannerImage={chdBanner}
-      bannerAlt="Centre for Holistic Development"
+      logo={chdLogo}
+      logoCover
       initialTab={initialTab}
       tabs={[
         { key: 'about', label: 'About', render: () => <AboutTab /> },

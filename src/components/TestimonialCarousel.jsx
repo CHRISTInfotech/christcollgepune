@@ -46,14 +46,14 @@ export default function TestimonialCarousel({ testimonials = [], autoPlayInterva
           type="button"
           onClick={goPrev}
           aria-label="Previous testimonial"
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-cc-gray-300 text-cc-text-body transition-colors hover:border-cc-primary hover:text-cc-primary focus:outline-none"
+          className="hidden sm:flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-cc-gray-300 text-cc-text-body transition-colors hover:border-cc-primary hover:text-cc-primary focus:outline-none"
         >
           <ChevronDownIcon className="rotate-90" />
         </button>
 
-        <div className="flex-1 min-w-0 rounded-cc-lg border border-cc-gray-200 bg-cc-bg-card p-6 sm:p-8 shadow-cc-sm transition-opacity duration-300">
-          <div className="flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-7">
-            <div className="flex flex-col items-center sm:items-center text-center sm:w-44 shrink-0 sm:border-r sm:border-cc-gray-200 sm:pr-6">
+        <div className="flex-1 min-w-0 rounded-cc-lg border border-cc-gray-200 bg-cc-bg-card p-5 sm:p-8 shadow-cc-sm transition-opacity duration-300">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-7">
+            <div className="flex flex-col items-center text-center sm:w-44 shrink-0 sm:border-r sm:border-cc-gray-200 sm:pr-6">
               {current.photo && (
                 <img
                   src={current.photo}
@@ -64,14 +64,14 @@ export default function TestimonialCarousel({ testimonials = [], autoPlayInterva
                   }}
                 />
               )}
-              <p className="mt-3 font-bold text-cc-primary text-sm sm:text-base">{current.name}</p>
+              <p className="mt-3 text-center font-bold text-cc-primary text-sm sm:text-base">{current.name}</p>
               {current.programme && (
-                <p className="mt-0.5 text-xs font-medium text-cc-text-muted-light">{current.programme}</p>
+                <p className="mt-0.5 text-center text-xs font-medium text-cc-text-muted-light">{current.programme}</p>
               )}
             </div>
 
-            <div className="flex-1 min-w-0 text-center sm:text-left">
-              <p className="text-sm sm:text-[15px] italic leading-relaxed text-cc-text-body">
+            <div className="flex-1 min-w-0">
+              <p className="text-left text-sm sm:text-[15px] italic leading-relaxed text-cc-text-body">
                 &ldquo;{current.quote}&rdquo;
               </p>
             </div>
@@ -82,23 +82,43 @@ export default function TestimonialCarousel({ testimonials = [], autoPlayInterva
           type="button"
           onClick={goNext}
           aria-label="Next testimonial"
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-cc-gray-300 text-cc-text-body transition-colors hover:border-cc-primary hover:text-cc-primary focus:outline-none"
+          className="hidden sm:flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-cc-gray-300 text-cc-text-body transition-colors hover:border-cc-primary hover:text-cc-primary focus:outline-none"
         >
           <ChevronDownIcon className="-rotate-90" />
         </button>
       </div>
 
-      <div className="mt-6 flex justify-center gap-2">
-        {testimonials.map((t, i) => (
-          <button
-            key={`${t.name}-${i}`}
-            type="button"
-            onClick={() => setIndex(i)}
-            aria-label={`Go to testimonial ${i + 1}`}
-            aria-current={i === index}
-            className={`h-2.5 w-2.5 rounded-full transition-colors ${i === index ? 'bg-cc-primary' : 'bg-cc-gray-300'}`}
-          />
-        ))}
+      <div className="mt-5 sm:mt-6 flex items-center justify-center gap-3">
+        <button
+          type="button"
+          onClick={goPrev}
+          aria-label="Previous testimonial"
+          className="flex sm:hidden h-8 w-8 items-center justify-center rounded-full border border-cc-gray-300 bg-white text-cc-text-body transition-colors hover:border-cc-primary hover:text-cc-primary focus:outline-none"
+        >
+          <ChevronDownIcon className="rotate-90" />
+        </button>
+
+        <div className="flex justify-center gap-2">
+          {testimonials.map((t, i) => (
+            <button
+              key={`${t.name}-${i}`}
+              type="button"
+              onClick={() => setIndex(i)}
+              aria-label={`Go to testimonial ${i + 1}`}
+              aria-current={i === index}
+              className={`h-2.5 w-2.5 rounded-full transition-colors ${i === index ? 'bg-cc-primary' : 'bg-cc-gray-300'}`}
+            />
+          ))}
+        </div>
+
+        <button
+          type="button"
+          onClick={goNext}
+          aria-label="Next testimonial"
+          className="flex sm:hidden h-8 w-8 items-center justify-center rounded-full border border-cc-gray-300 bg-white text-cc-text-body transition-colors hover:border-cc-primary hover:text-cc-primary focus:outline-none"
+        >
+          <ChevronDownIcon className="-rotate-90" />
+        </button>
       </div>
     </div>
   );

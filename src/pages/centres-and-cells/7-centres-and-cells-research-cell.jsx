@@ -1,7 +1,7 @@
 import TabbedContentPage from '../../components/TabbedContentPage';
 import CentreVisionMission from '../../components/CentreVisionMission';
 import { DownloadIcon } from '../../components/icons';
-import researchBanner from '../../assets/images/7-centres-and-cells-research-cell/research-banner.png';
+import researchLogo from '../../assets/centres/thumbs/research_cell.png';
 import membersPdf from '../../assets/studentlife/cells/Researh cell.pdf';
 import printJournalPdf from '../../assets/studentlife/cells/Content Page Of the print journal publicatiobns.pdf';
 
@@ -45,20 +45,20 @@ function HomeTab() {
   return (
     <>
       <h2>About Us</h2>
-      <p className="mt-4 max-w-3xl text-cc-text-body">
+      <p className="mt-4 text-cc-text-body leading-relaxed">
         The Research Cell of Christ College Pune is committed to fostering a vibrant culture of
         research, innovation and academic inquiry among faculty members and students. It strives
         to create an intellectually stimulating environment that encourages systematic
         investigation, interdisciplinary collaboration and the generation of knowledge.
       </p>
-      <p className="mt-4 max-w-3xl text-cc-text-body">
+      <p className="mt-4 text-cc-text-body leading-relaxed">
         The Research Cell facilitates research activities by promoting scholarly publications,
         organising research-oriented workshops, seminars, conferences and faculty development
         programmes. It also encourages faculty and students to undertake research projects,
         pursue doctoral studies, participate in academic collaborations and disseminate research
         outcomes through reputed journals and conferences.
       </p>
-      <p className="mt-4 max-w-3xl text-cc-text-body">
+      <p className="mt-4 text-cc-text-body leading-relaxed">
         Through its initiatives, the Research Cell seeks to strengthen research competencies,
         promote ethical research practices and bridge the gap between academic knowledge and
         real-world challenges. It aspires to position Christ College Pune as an institution that
@@ -79,7 +79,7 @@ function HomeTab() {
 
 function ResearchActivitiesTab() {
   return (
-    <div className="max-w-3xl">
+    <div>
       <h2>Research Activities</h2>
 
       <h3 className="mt-8 text-base uppercase tracking-wide text-cc-primary">
@@ -133,7 +133,7 @@ function ResearchActivitiesTab() {
 
 function PublicationsTab() {
   return (
-    <div className="max-w-3xl">
+    <div>
       <h2>Publications</h2>
       <DocumentCard name="Print Journal" file={printJournalPdf} />
     </div>
@@ -222,7 +222,7 @@ const EVENTS = [
 
 function EventsTab() {
   return (
-    <div className="max-w-3xl">
+    <div>
       <h2>Events</h2>
       <dl className="mt-6 flex flex-col divide-y divide-cc-gray-200">
         {EVENTS.map((item, index) => (
@@ -261,8 +261,8 @@ export default function ResearchCell({ initialTab = 'home' }) {
       breadcrumbSection="Centres & Cells"
       description="The Research Cell at Christ College, Pune supervises research and development activities, fostering innovation, interdisciplinary collaboration and faculty PhD pursuits — activities, publications and events."
       tagline="Research, Innovation & Academic Inquiry"
-      bannerImage={researchBanner}
-      bannerAlt="A research methodology seminar session at Christ College Pune"
+      logo={researchLogo}
+      logoCover
       initialTab={initialTab}
       tabs={[
         { key: 'home', label: 'Home', render: () => <HomeTab /> },

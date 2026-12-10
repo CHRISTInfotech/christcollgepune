@@ -1,6 +1,5 @@
 import TabbedContentPage from '../../components/TabbedContentPage';
 import CentreVisionMission from '../../components/CentreVisionMission';
-import nirmitiBanner from '../../assets/images/7-centres-and-cells-nirmiti-start-up-and-innovation-centre/nirmiti-banner.png';
 import nirmitiLogo from '../../assets/studentlife/cells/Innovation  Centre.jpg';
 
 const EVENTS = [
@@ -114,7 +113,7 @@ function HomeTab() {
 
 function EventsTab() {
   return (
-    <div className="max-w-3xl">
+    <div>
       <h2>Events</h2>
       <dl className="mt-6 flex flex-col divide-y divide-cc-gray-200">
         {EVENTS.map((item, index) => (
@@ -204,8 +203,8 @@ export default function NirmitiStartUpAndInnovationCentre({ initialTab = 'home' 
       breadcrumbSection="Centres & Cells"
       description="Nirmiti, the Start-Up and Innovation Centre at Christ College, Pune, launched on 3 December 2022, cultivates student entrepreneurship, mentorship and networking with investors."
       tagline="Start-Up & Innovation Centre — Launched 3 December 2022"
-      bannerImage={nirmitiBanner}
-      bannerAlt="Award ceremony on stage at a Nirmiti Start-Up and Innovation Centre event"
+      logo={nirmitiLogo}
+      logoCover
       initialTab={initialTab}
       tabs={[
         { key: 'home', label: 'Home', render: () => <HomeTab /> },

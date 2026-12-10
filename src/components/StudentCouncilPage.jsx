@@ -2,7 +2,7 @@ import TabbedContentPage from './TabbedContentPage';
 import ImageCarousel from './ImageCarousel';
 import CentreVisionMission from './CentreVisionMission';
 import { UsersIcon, AcademicCapIcon, GlobeIcon, DownloadIcon } from './icons';
-import councilBanner from '../assets/images/5-students-student-council/council-banner.png';
+import councilLogo from '../assets/centres/thumbs/student_council.png';
 import members2223 from '../assets/studentlife/SC/Student Council Members 22-23.pdf';
 import members2324 from '../assets/studentlife/SC/Student Council Members 23-24.pdf';
 import cresita1 from '../assets/images/gallery/cresita/1.jpg';
@@ -113,7 +113,7 @@ const MEMBER_LISTS = [
 function HomeTab() {
   return (
     <>
-      <div className="max-w-3xl">
+      <div>
         <h2>About the Council</h2>
         <p className="mt-4 text-cc-text-body">
           The Student Council is the apex body of the college which is responsible for the
@@ -153,7 +153,7 @@ function HomeTab() {
 
 function ConstitutionTab() {
   return (
-    <div className="max-w-3xl">
+    <div>
       <h2>Composition</h2>
       <p className="mt-4 text-cc-text-body">
         The Student Council comprises student representatives chosen from all Undergraduate
@@ -231,7 +231,7 @@ function ActivitiesTab() {
 
 function MembersTab() {
   return (
-    <div className="max-w-3xl">
+    <div>
       <h2>Member Lists</h2>
       <p className="mt-4 text-cc-text-body">
         Student Council member lists by academic year, published as PDF documents.
@@ -265,8 +265,9 @@ export default function StudentCouncilPage({ initialTab = 'home' }) {
       pageTitle="Student Council"
       breadcrumbSection="Centres & Cells"
       description="The Student Council is the apex student body at Christ College, Pune, integrating academic and co-curricular life and linking students, faculty and administration. Read its role, Constitution, and member lists."
-      bannerImage={councilBanner}
-      bannerAlt="Student Council members of Christ College Pune on stage at a college event"
+      tagline="Of the Students, By the Students, For the Students"
+      logo={councilLogo}
+      logoCover
       initialTab={initialTab}
       tabs={[
         { key: 'home', label: 'Home', render: () => <HomeTab /> },

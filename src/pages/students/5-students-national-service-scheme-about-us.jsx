@@ -1,7 +1,7 @@
 import TabbedContentPage from '../../components/TabbedContentPage';
 import ImageCarousel from '../../components/ImageCarousel';
 import { UsersIcon, CompassIcon, GlobeIcon, EnvelopeIcon, CalendarIcon } from '../../components/icons';
-import nssBanner from '../../assets/studentlife/NSS/NSS.png';
+import nssLogo from '../../assets/centres/thumbs/national_service_scheme.png';
 import nssCampGroup from '../../assets/studentlife/NSS/nss-camp-group.jpg';
 import yogaDay1 from '../../assets/images/gallery/nss-international-yoga-day/1.jpg';
 import yogaDay2 from '../../assets/images/gallery/nss-international-yoga-day/2.jpg';
@@ -410,7 +410,7 @@ function HomeTab() {
       </div>
 
       <h2 className="mt-10">Aims &amp; Objectives of NSS</h2>
-      <ul className="mt-4 flex max-w-3xl flex-col gap-2">
+      <ul className="mt-4 flex flex-col gap-2">
         {AIMS.map((item) => (
           <li key={item} className="flex items-start gap-2 text-cc-text-body">
             <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-cc-primary" aria-hidden="true" />
@@ -467,7 +467,7 @@ function ActivitiesTab() {
         ))}
       </div>
 
-      <div className="max-w-3xl">
+      <div>
         <h2 className="mt-14">Activities (2022-23)</h2>
         <ActivityList items={ACTIVITIES} />
 
@@ -480,7 +480,7 @@ function ActivitiesTab() {
 
 function BenefitsTab() {
   return (
-    <div className="max-w-3xl">
+    <div>
       <h2>Benefits</h2>
       <p className="mt-4 text-cc-text-body">
         2 Credits &amp; 10 marks along with a certificate from Savitribai Phule Pune University,
@@ -499,8 +499,9 @@ export default function NationalServiceSchemeAboutUs({ initialTab = 'home' }) {
       breadcrumbLabel="National Service Scheme"
       breadcrumbSection="Centres & Cells"
       description="The National Service Scheme (NSS) at Christ College, Pune operates under the motto 'Not Me But You', developing students' social and civic responsibility through community service, regular activities and residential camps."
-      bannerImage={nssBanner}
-      bannerAlt="NSS volunteers of Christ College Pune with an e-waste collection bin"
+      tagline="Not Me But You • Community & Social Service"
+      logo={nssLogo}
+      logoCover
       initialTab={initialTab}
       tabs={[
         { key: 'home', label: 'Home', render: () => <HomeTab /> },

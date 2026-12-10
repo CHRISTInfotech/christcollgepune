@@ -1,5 +1,6 @@
 import PageHeader from '../../components/PageHeader';
 import Seo from '../../components/Seo';
+import CentreHeroCard from '../../components/CentreHeroCard';
 import { DownloadIcon } from '../../components/icons';
 import grievanceFormPdf from '../../assets/studentlife/cells/Christ college__StudentGrievance_form(1).pdf';
 import grievanceExamFormPdf from '../../assets/studentlife/cells/Christ college__internal exam StudentGrievance_form(3).pdf';
@@ -36,10 +37,16 @@ export default function StudentGrievanceRedressalCell() {
         title="Student Grievance Redressal Cell"
         description="The Student Grievance Redressal Cell at Christ College, Pune addresses academic and administrative grievances, including a dedicated mechanism for SC/ST students per UGC directives."
       />
-      <PageHeader title="Student Grievance Redressal Cell" breadcrumbs={[{ label: 'Centres & Cells' }, { label: 'Student Grievance Redressal Cell' }]} />
+      <PageHeader breadcrumbs={[{ label: 'Centres & Cells' }, { label: 'Student Grievance Redressal Cell' }]} />
 
-      <section className="mx-auto max-w-[1200px] px-6 py-16">
-        <div className="max-w-3xl">
+      <CentreHeroCard
+        title="Student Grievance Redressal Cell"
+        tagline="Fair, Transparent & Confidential Resolution"
+        monogram="SGRC"
+      />
+
+      <section className="mx-auto max-w-[1200px] px-6 py-10 sm:py-12">
+        <div>
         <h2>About the Cell</h2>
         <p className="mt-4 text-cc-text-body">
           Christ College, Pune places the utmost importance on the well-being and advancement

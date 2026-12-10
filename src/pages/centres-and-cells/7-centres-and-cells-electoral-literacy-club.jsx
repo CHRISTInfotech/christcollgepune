@@ -13,7 +13,7 @@ const ROLES = [
 
 function HomeTab() {
   return (
-    <div className="max-w-3xl">
+    <div>
       <h2>About the Club</h2>
       <p className="mt-4 text-cc-text-body">
         The club provides a platform for students to understand the significance of voting,
@@ -70,7 +70,7 @@ function HomeTab() {
 
 function EventsTab() {
   return (
-    <div className="max-w-3xl">
+    <div>
       <h2>Events</h2>
       <p className="mt-4 text-sm italic text-cc-text-muted-light">No events published yet.</p>
     </div>
@@ -84,6 +84,8 @@ export default function ElectoralLiteracyClub({ initialTab = 'home' }) {
       breadcrumbLabel="Electoral Literacy Club"
       breadcrumbSection="Centres & Cells"
       description="The Electoral Literacy Club at Christ College, Pune promotes civic engagement, electoral awareness and responsible citizenship among students through voter education and registration drives."
+      tagline="Voter Awareness & Democratic Engagement"
+      logoMonogram="ELC"
       initialTab={initialTab}
       tabs={[
         { key: 'home', label: 'Home', render: () => <HomeTab /> },

@@ -1,6 +1,6 @@
 import DepartmentTemplate from '../../components/DepartmentTemplate';
 import { CAMPUS_HERO_IMAGES } from '../../data/campusSpaces';
-import departmentBanner from '../../assets/images/3-academics-department-of-science-department-page/department-banner.JPG';
+import departmentBanner from '../../assets/images/gallery/technotsav-2026/1.jpg';
 import hodNilimaShingate from '../../assets/images/3-academics-department-of-science-department-page/hod-nilima-shingate.jpg';
 import events from '../../assets/images/gallery/technotsav-2026/2.jpg';
 import ccsa from '../../assets/images/gallery/ccsa-inauguration-2026/4.jpg';
@@ -60,6 +60,7 @@ export default function DepartmentOfSciencePage() {
       departmentName="Department of Science"
       breadcrumbs={[{ label: 'Department of Science' }]}
       bannerImage={departmentBanner}
+      coursesBgImage={CAMPUS_HERO_IMAGES.seminarHall}
       aboutFacility={{
         image: CAMPUS_HERO_IMAGES.smartRoom,
         title: 'Smart Classroom & Gallery Theatre',

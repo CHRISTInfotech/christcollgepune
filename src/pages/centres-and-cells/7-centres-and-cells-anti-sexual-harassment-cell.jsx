@@ -37,7 +37,7 @@ function HomeTab() {
   return (
     <>
       <h2>About the Cell</h2>
-      <p className="mt-4 max-w-3xl text-cc-text-body">
+      <p className="mt-4 text-cc-text-body leading-relaxed">
         The Anti-Sexual Harassment Cell was constituted under the aegis of the Women&rsquo;s
         Cell in the session 2024-25. The Anti-Sexual Harassment Cell at Christ College Pune
         operates as the Internal Complaints Committee (ICC) in accordance with the Sexual
@@ -106,6 +106,8 @@ export default function AntiSexualHarassmentCell({ initialTab = 'home' }) {
       breadcrumbLabel="Anti-Sexual Harassment Cell"
       breadcrumbSection="Centres & Cells"
       description="The Anti-Sexual Harassment Cell at Christ College, Pune operates as the Internal Complaints Committee under the POSH Act, 2013, working to create a safe, harassment-free environment through awareness sessions and a confidential complaint mechanism."
+      tagline="POSH Act Compliance & Internal Complaints Committee"
+      logoMonogram="ASHC"
       initialTab={initialTab}
       tabs={[
         { key: 'home', label: 'About', render: () => <HomeTab /> },

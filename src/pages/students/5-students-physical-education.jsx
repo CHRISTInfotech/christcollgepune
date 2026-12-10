@@ -114,7 +114,7 @@ function HomeTab() {
   return (
     <>
       <h2>About the Department</h2>
-      <p className="mt-4 max-w-3xl text-cc-text-body">
+      <p className="mt-4 text-cc-text-body">
         The Physical Education Department is a nurturing ground that promotes students&rsquo;
         mental, social, and emotional development through physical education and sports. The
         department also aims to develop a comprehensive outlook of an individual with a strong

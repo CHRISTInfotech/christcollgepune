@@ -4,7 +4,9 @@ import { Link } from 'react-router-dom';
 import Seo from '../components/Seo';
 import { fadeInUp, staggerContainer, staggerItem } from '../motion/variants';
 import { emphasis } from '../motion/transitions';
-import { AcademicCapIcon, BuildingIcon, UsersIcon, CompassIcon, BriefcaseIcon, AwardIcon, SparklesIcon, LightbulbIcon, BookIcon, GridIcon, SearchIcon, CheckCircleIcon } from '../components/icons';
+import { AcademicCapIcon, BuildingIcon, UsersIcon, CompassIcon, BriefcaseIcon, AwardIcon, SparklesIcon, LightbulbIcon, BookIcon, GridIcon, SearchIcon, CheckCircleIcon, CalendarIcon, ClockIcon, MapPinIcon } from '../components/icons';
+import { CAMPUS_EVENTS, CAMPUS_NEWS } from '../data/newsAndEvents';
+import { EventDetailModal, NewsDetailModal } from '../components/NewsAndEventsUi';
 import galleryEvents from '../data/gallery-events.json';
 import bannerVideo from '../assets/home/bannerViedo.mp4';
 import artsImg from '../assets/home/ArtsDept.jpg';
@@ -566,7 +568,287 @@ function CampusFacilitiesSection() {
   );
 }
 
+function CampusEventsSection({ onSelectEvent }) {
+  const upcomingEvents = CAMPUS_EVENTS.filter((e) => e.status === 'upcoming').slice(0, 4);
+
+  return (
+    <section id="campus-events" className="bg-cc-bg-surface py-16">
+      <motion.div
+        className="mx-auto max-w-[1200px] px-6"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.15 }}
+        variants={staggerContainer}
+      >
+        <motion.div variants={staggerItem} className="flex flex-col items-center justify-between gap-4 sm:flex-row">
+          <div className="max-w-2xl text-center sm:text-left">
+            <span className="text-xs font-bold uppercase tracking-wider text-cc-gold-dark">
+              Happening on Campus
+            </span>
+            <h2 className="mt-1">Campus Events</h2>
+            <p className="mt-2 text-cc-text-muted-light">
+              Upcoming symposiums, industry conclaves, workshops, and student showcases across Christ College, Pune.
+            </p>
+          </div>
+          <Link
+            to="/events"
+            className="inline-flex shrink-0 items-center gap-2 rounded-cc-pill border border-cc-primary/25 bg-white px-5 py-2.5 text-xs font-semibold uppercase tracking-wide text-cc-primary shadow-cc-xs transition-colors hover:bg-cc-primary hover:text-white"
+          >
+            View All Events &rarr;
+          </Link>
+        </motion.div>
+
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {upcomingEvents.map((ev) => (
+            <motion.article
+              key={ev.id}
+              variants={staggerItem}
+              className="group flex flex-col overflow-hidden rounded-cc-lg border border-cc-gray-200 bg-white shadow-cc-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-cc-gold/80 hover:shadow-cc"
+            >
+              <button
+                type="button"
+                onClick={() => onSelectEvent(ev)}
+                className="relative aspect-[16/10] w-full overflow-hidden bg-slate-900 text-left focus:outline-none"
+                aria-label={`View details for ${ev.title}`}
+              >
+                <img
+                  src={ev.image}
+                  alt={ev.title}
+                  className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
+                  loading="lazy"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
+
+                <div className="absolute left-3 top-3 flex flex-col items-center rounded-xl bg-cc-gold px-2.5 py-1.5 text-center shadow-sm">
+                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-cc-primary-deeper leading-none">
+                    {ev.monthBadge} {ev.dayBadge}
+                  </span>
+                  <span className="mt-0.5 text-[10px] font-bold text-cc-primary-deeper/90 leading-none">
+                    {ev.yearBadge}
+                  </span>
+                </div>
+
+                <span className="absolute right-3 top-3 rounded-full bg-cc-primary/95 px-2.5 py-0.5 text-[10px] font-bold text-white shadow-xs">
+                  {ev.department}
+                </span>
+              </button>
+
+              <div className="flex flex-1 flex-col p-5 text-left">
+                <button
+                  type="button"
+                  onClick={() => onSelectEvent(ev)}
+                  className="text-left focus:outline-none"
+                >
+                  <h3 className="text-base font-extrabold leading-snug text-cc-primary transition-colors group-hover:text-cc-primary-dark line-clamp-2">
+                    {ev.title}
+                  </h3>
+                </button>
+
+                <div className="mt-3 space-y-1.5 text-xs text-cc-text-muted-light">
+                  <p className="flex items-center gap-2 text-left">
+                    <CalendarIcon className="h-3.5 w-3.5 shrink-0 text-cc-primary" />
+                    <span className="font-medium text-cc-text-heading">{ev.dateRangeLabel}</span>
+                  </p>
+                  <p className="flex items-center gap-2 text-left">
+                    <ClockIcon className="h-3.5 w-3.5 shrink-0 text-cc-primary" />
+                    <span>{ev.time}</span>
+                  </p>
+                  <p className="flex items-center gap-2 text-left">
+                    <MapPinIcon className="h-3.5 w-3.5 shrink-0 text-cc-primary" />
+                    <span className="line-clamp-1">{ev.venue}</span>
+                  </p>
+                </div>
+
+                <div className="mt-auto pt-4 flex items-center justify-between border-t border-cc-gray-100">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-cc-gold-dark">
+                    {ev.category}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => onSelectEvent(ev)}
+                    className="inline-flex items-center gap-1 text-xs font-bold text-cc-primary transition-colors hover:text-cc-primary-dark"
+                  >
+                    <span>Details</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </button>
+                </div>
+              </div>
+            </motion.article>
+          ))}
+        </div>
+      </motion.div>
+    </section>
+  );
+}
+
+function CampusNewsSection({ onSelectNews }) {
+  const leadStory = CAMPUS_NEWS[0];
+  const sideStories = CAMPUS_NEWS.slice(1, 4);
+
+  return (
+    <section id="campus-news" className="bg-white py-16 border-b border-cc-gray-200/70">
+      <motion.div
+        className="mx-auto max-w-[1200px] px-6"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.15 }}
+        variants={staggerContainer}
+      >
+        <motion.div variants={staggerItem} className="flex flex-col items-center justify-between gap-4 sm:flex-row">
+          <div className="max-w-2xl text-center sm:text-left">
+            <span className="text-xs font-bold uppercase tracking-wider text-cc-gold-dark">
+              Institutional Bulletins
+            </span>
+            <h2 className="mt-1">Campus News</h2>
+            <p className="mt-2 text-cc-text-muted-light">
+              Admissions notices, accreditation milestones, placement initiatives, and departmental highlights.
+            </p>
+          </div>
+          <Link
+            to="/news"
+            className="inline-flex shrink-0 items-center gap-2 rounded-cc-pill border border-cc-primary/25 bg-cc-bg-surface px-5 py-2.5 text-xs font-semibold uppercase tracking-wide text-cc-primary shadow-cc-xs transition-colors hover:bg-cc-primary hover:text-white"
+          >
+            View All Archives &rarr;
+          </Link>
+        </motion.div>
+
+        <div className="mt-10 grid gap-6 lg:grid-cols-12">
+          {leadStory && (
+            <motion.article
+              variants={staggerItem}
+              className="group lg:col-span-6 flex flex-col overflow-hidden rounded-cc-lg border border-cc-gray-200 bg-cc-bg-card shadow-cc-sm transition-all duration-300 hover:border-cc-gold/70 hover:shadow-cc"
+            >
+              <button
+                type="button"
+                onClick={() => onSelectNews(leadStory)}
+                className="relative aspect-[16/10] w-full overflow-hidden bg-slate-900 text-left focus:outline-none"
+                aria-label={`Read full story: ${leadStory.title}`}
+              >
+                <img
+                  src={leadStory.image}
+                  alt={leadStory.title}
+                  className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
+                  loading="lazy"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent" />
+                <span className="absolute left-4 top-4 rounded-full bg-cc-primary px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white shadow-xs">
+                  {leadStory.category}
+                </span>
+              </button>
+
+              <div className="flex flex-1 flex-col p-6 text-left">
+                <div className="flex items-center gap-2 text-xs font-semibold text-cc-gold-dark">
+                  <CalendarIcon className="h-3.5 w-3.5 text-cc-primary" />
+                  <span>{leadStory.displayDate}</span>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => onSelectNews(leadStory)}
+                  className="mt-2.5 text-left focus:outline-none"
+                >
+                  <h3 className="text-xl font-extrabold leading-snug text-cc-text-heading transition-colors group-hover:text-cc-primary">
+                    {leadStory.title}
+                  </h3>
+                </button>
+
+                <p className="mt-3 text-left text-sm leading-relaxed text-cc-text-body line-clamp-3">
+                  {leadStory.summary}
+                </p>
+
+                <div className="mt-auto pt-5">
+                  <button
+                    type="button"
+                    onClick={() => onSelectNews(leadStory)}
+                    className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-cc-primary transition-colors hover:text-cc-primary-dark"
+                  >
+                    <span>Read Full Story</span>
+                    <span className="transition-transform group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
+                  </button>
+                </div>
+              </div>
+            </motion.article>
+          )}
+
+          <div className="lg:col-span-6 flex flex-col justify-between gap-4">
+            {sideStories.map((story) => (
+              <motion.article
+                key={story.id}
+                variants={staggerItem}
+                className="group flex flex-col overflow-hidden rounded-cc-lg border border-cc-gray-200 bg-white p-4 shadow-cc-xs transition-all duration-300 hover:border-cc-gold/70 hover:shadow-cc sm:flex-row sm:items-center sm:gap-5"
+              >
+                <button
+                  type="button"
+                  onClick={() => onSelectNews(story)}
+                  className="relative aspect-[16/10] w-full shrink-0 overflow-hidden rounded-xl bg-slate-900 sm:aspect-[4/3] sm:w-40 focus:outline-none"
+                  aria-label={`Read full story: ${story.title}`}
+                >
+                  <img
+                    src={story.image}
+                    alt={story.title}
+                    className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                    loading="lazy"
+                  />
+                </button>
+
+                <div className="mt-3 flex flex-1 flex-col text-left sm:mt-0">
+                  <div className="flex flex-wrap items-center gap-2 text-[11px]">
+                    <span className="rounded-full bg-cc-primary/10 px-2.5 py-0.5 font-bold uppercase tracking-wide text-cc-primary">
+                      {story.category}
+                    </span>
+                    <span className="inline-flex items-center gap-1 font-medium text-cc-text-muted-light">
+                      <CalendarIcon className="h-3 w-3 text-cc-primary" />
+                      {story.displayDate}
+                    </span>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => onSelectNews(story)}
+                    className="mt-2 text-left focus:outline-none"
+                  >
+                    <h3 className="text-base font-extrabold leading-snug text-cc-text-heading transition-colors group-hover:text-cc-primary line-clamp-2">
+                      {story.title}
+                    </h3>
+                  </button>
+
+                  <p className="mt-1.5 text-left text-xs leading-relaxed text-cc-text-body line-clamp-2">
+                    {story.summary}
+                  </p>
+
+                  <div className="mt-2.5">
+                    <button
+                      type="button"
+                      onClick={() => onSelectNews(story)}
+                      className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wide text-cc-primary hover:text-cc-primary-dark"
+                    >
+                      <span>Read Full Story</span>
+                      <span aria-hidden="true">&rarr;</span>
+                    </button>
+                  </div>
+                </div>
+              </motion.article>
+            ))}
+          </div>
+        </div>
+
+        <motion.div variants={staggerItem} className="mt-10 text-center">
+          <Link
+            to="/news"
+            className="inline-flex items-center gap-2 rounded-cc-pill border border-cc-primary bg-cc-primary px-6 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-cc-xs transition-colors hover:bg-cc-primary-dark"
+          >
+            <span>View All Campus News</span>
+            <span aria-hidden="true">&rarr;</span>
+          </Link>
+        </motion.div>
+      </motion.div>
+    </section>
+  );
+}
+
 export default function Home() {
+  const [selectedEvent, setSelectedEvent] = useState(null);
+  const [selectedNews, setSelectedNews] = useState(null);
   return (
     <>
       <Seo
@@ -606,14 +888,14 @@ export default function Home() {
       */}
 
       <motion.section
-        className="bg-cc-bg-card px-4 py-6 md:px-6"
+        className="bg-cc-bg-card px-3 py-3 sm:px-4 sm:py-4 md:px-6"
         initial="hidden"
         animate="visible"
         variants={fadeInUp}
         transition={emphasis}
       >
         <div className="grid gap-4">
-          <div className="relative flex h-[260px] w-full flex-col justify-end overflow-hidden rounded-cc-lg bg-gradient-to-br from-[#3b0409] via-[#610912] to-[#1e0205] shadow-inner sm:h-[340px] md:h-[420px] lg:h-[490px]">
+          <div className="relative flex h-[calc(100svh-var(--header-height)-1.5rem)] min-h-[360px] w-full flex-col justify-end overflow-hidden rounded-cc-lg bg-gradient-to-br from-[#3b0409] via-[#610912] to-[#1e0205] shadow-inner sm:h-[calc(100svh-var(--header-height)-2rem)]">
             <HeroVideo />
           </div>
 
@@ -788,6 +1070,10 @@ export default function Home() {
         </motion.div>
       </section>
 
+      <CampusEventsSection onSelectEvent={setSelectedEvent} />
+
+      <CampusNewsSection onSelectNews={setSelectedNews} />
+
       <CampusFacilitiesSection />
 
       <section className="relative overflow-hidden bg-[image:var(--gradient-hero)] px-6 py-14">
@@ -815,6 +1101,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <EventDetailModal event={selectedEvent} onClose={() => setSelectedEvent(null)} />
+      <NewsDetailModal article={selectedNews} onClose={() => setSelectedNews(null)} />
     </>
   );
 }

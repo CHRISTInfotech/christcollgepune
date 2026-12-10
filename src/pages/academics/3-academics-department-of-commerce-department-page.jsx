@@ -1,6 +1,6 @@
 import DepartmentTemplate from '../../components/DepartmentTemplate';
 import { CAMPUS_HERO_IMAGES } from '../../data/campusSpaces';
-import departmentBanner from '../../assets/images/3-academics-department-of-commerce-department-page/department-banner.JPG';
+import departmentBanner from '../../assets/images/gallery/comclave-26/1.jpg';
 import hodDeepaSujith from '../../assets/images/3-academics-department-of-commerce-department-page/hod-deepa-sujith.jpg';
 import desafio from '../../assets/images/gallery/desafio-2026/3.jpg';
 import ccca from '../../assets/images/gallery/comclave-26/5.jpg';
@@ -53,6 +53,7 @@ export default function DepartmentOfCommercePage() {
       departmentName="Department of Commerce"
       breadcrumbs={[{ label: 'Department of Commerce' }]}
       bannerImage={departmentBanner}
+      coursesBgImage={CAMPUS_HERO_IMAGES.leadershipCentre}
       aboutFacility={{
         image: CAMPUS_HERO_IMAGES.multipurposeHall,
         title: 'Multipurpose Collaboration Hall',

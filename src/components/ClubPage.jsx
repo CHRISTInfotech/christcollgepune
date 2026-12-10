@@ -68,8 +68,8 @@ export default function ClubPage({
         </div>
       </motion.div>
 
-      <section className="mx-auto max-w-[1200px] px-6 py-16">
-        <div className="max-w-3xl">
+      <section className="mx-auto max-w-[1200px] px-6 py-10 sm:py-12">
+        <div>
           <h2 className="flex items-center gap-2.5">
             <SparklesIcon className="h-6 w-6 shrink-0 text-cc-primary" aria-hidden="true" />
             About
@@ -85,8 +85,8 @@ export default function ClubPage({
               <SparklesIcon className="h-6 w-6 shrink-0 text-cc-primary" aria-hidden="true" />
               Gallery
             </h2>
-            <div className="mt-6 max-w-2xl overflow-hidden rounded-cc-lg border border-cc-gray-200 shadow-cc-sm">
-              <ImageCarousel images={images} alt={name} className="h-72 w-full sm:h-96" />
+            <div className="mt-6 overflow-hidden rounded-cc-lg border border-cc-gray-200 shadow-cc-sm">
+              <ImageCarousel images={images} alt={name} className="h-72 w-full sm:h-[420px]" />
             </div>
           </div>
         )}
@@ -103,8 +103,8 @@ export default function ClubPage({
                   key={event.title}
                   className="overflow-hidden rounded-cc-lg border border-cc-gray-200 bg-cc-bg-surface shadow-cc-sm"
                 >
-                  <div className="grid gap-5 p-6 sm:grid-cols-[1fr_auto] sm:items-start">
-                    <div className="max-w-2xl">
+                  <div className="p-6">
+                    <div>
                       <h3 className="text-base font-bold uppercase tracking-wide text-cc-primary">{event.title}</h3>
                       <p className="mt-2 text-sm leading-relaxed text-cc-text-body">{event.description}</p>
                     </div>

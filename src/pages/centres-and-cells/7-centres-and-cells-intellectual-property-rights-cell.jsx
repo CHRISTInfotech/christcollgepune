@@ -1,6 +1,6 @@
 import TabbedContentPage from '../../components/TabbedContentPage';
 import CentreVisionMission from '../../components/CentreVisionMission';
-import iprcBanner from '../../assets/images/7-centres-and-cells-intellectual-property-rights-cell/iprc-banner.png';
+import iprcLogo from '../../assets/centres/thumbs/intellectual_property_rights_cell.png';
 
 const OBJECTIVES = [
   'To create awareness about IPRs, especially Patents / Copyright.',
@@ -22,7 +22,7 @@ function HomeTab() {
   return (
     <>
       <h2>About Us</h2>
-      <p className="mt-4 max-w-3xl text-cc-text-body">
+      <p className="mt-4 text-cc-text-body leading-relaxed">
         The Intellectual Property Rights (IPR) Cell of Christ College Pune is established with
         the objective of fostering a culture of innovation, creativity, research and
         intellectual property awareness among students and faculty members. The Cell serves as
@@ -30,7 +30,7 @@ function HomeTab() {
         significance in protecting and encouraging original ideas, innovations, inventions and
         creative works.
       </p>
-      <p className="mt-4 max-w-3xl text-cc-text-body">
+      <p className="mt-4 text-cc-text-body leading-relaxed">
         In an era driven by knowledge, technology and innovation, understanding intellectual
         property has become essential for academic and professional growth. The IPR Cell
         endeavours to create awareness about various forms of intellectual property, including
@@ -38,7 +38,7 @@ function HomeTab() {
         community about their legal frameworks, registration procedures, protection mechanisms
         and practical applications.
       </p>
-      <p className="mt-4 max-w-3xl text-cc-text-body">
+      <p className="mt-4 text-cc-text-body leading-relaxed">
         The Cell aspires to bridge the gap between knowledge and its practical application by
         nurturing an environment where originality is valued, creativity is encouraged and
         intellectual contributions are recognised and protected.
@@ -49,7 +49,7 @@ function HomeTab() {
         mission={MISSION_POINTS}
       />
 
-      <div className="mt-10 max-w-2xl">
+      <div className="mt-10">
         <h2>Objectives</h2>
         <ul className="mt-4 flex flex-col gap-2">
           {OBJECTIVES.map((item) => (
@@ -66,7 +66,7 @@ function HomeTab() {
 
 function EventsTab() {
   return (
-    <div className="max-w-3xl">
+    <div>
       <h2>Events</h2>
       <p className="mt-4 text-sm italic text-cc-text-muted-light">No events published yet.</p>
     </div>
@@ -81,8 +81,8 @@ export default function IntellectualPropertyRightsCell({ initialTab = 'home' }) 
       breadcrumbSection="Centres & Cells"
       description="The Intellectual Property Rights Cell at Christ College, Pune fosters innovation, creativity and research by promoting awareness of patents, copyrights, trademarks and industrial designs among students and faculty."
       tagline="Patents • Copyright • Innovation Awareness"
-      bannerImage={iprcBanner}
-      bannerAlt="Christ (Deemed to be University) campus building at Lavasa, Pune"
+      logo={iprcLogo}
+      logoCover
       initialTab={initialTab}
       tabs={[
         { key: 'home', label: 'Home', render: () => <HomeTab /> },

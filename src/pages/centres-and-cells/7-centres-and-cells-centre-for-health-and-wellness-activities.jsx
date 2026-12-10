@@ -28,14 +28,14 @@ function HomeTab() {
   return (
     <>
       <h2>About the Centre</h2>
-      <p className="mt-4 max-w-3xl text-cc-text-body leading-relaxed">
+      <p className="mt-4 text-cc-text-body leading-relaxed">
         Christ College Pune has a dedicated Centre for Health and Wellness (CHW) to promote the
         physical, mental, emotional and social well-being of students and staff. The Centre
         provides a supportive platform for health awareness, counselling services, preventive
         healthcare and wellness initiatives, recognising the importance of creating a healthy and
         positive campus environment.
       </p>
-      <p className="mt-4 max-w-3xl text-cc-text-body leading-relaxed">
+      <p className="mt-4 text-cc-text-body leading-relaxed">
         Through medical health check-ups, individual and group counselling, classroom-based
         psychoeducational interventions, mental health awareness programmes, parent engagement
         and staff wellness initiatives, CHW endeavours to address the diverse health and
@@ -141,8 +141,8 @@ function PodcastTab() {
 
   return (
     <div>
-      <h2>Health & Wellness Podcasts</h2>
-      <p className="mt-4 text-cc-text-body max-w-3xl leading-relaxed">
+      <h2>Health &amp; Wellness Podcasts</h2>
+      <p className="mt-4 text-cc-text-body leading-relaxed">
         Tune in to our official podcast playlists on YouTube. We cover essential topics relating to mental health, physical fitness, nutrition, stress management, and maintaining a balanced student life.
       </p>
 
@@ -184,6 +184,8 @@ export default function CentreForHealthAndWellnessActivities({ initialTab = 'hom
       breadcrumbLabel="Centre for Health and Wellness"
       breadcrumbSection="Centres & Cells"
       description="Activities, podcasts and support services from the Centre for Health and Wellness at Christ College, Pune, promoting physical, mental and emotional well-being."
+      tagline="Counselling, Preventive Healthcare & Student Well-Being"
+      logoMonogram="CHW"
       initialTab={initialTab}
       tabs={[
         { key: 'home', label: 'Home', render: () => <HomeTab /> },

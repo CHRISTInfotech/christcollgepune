@@ -1,5 +1,6 @@
 import PageHeader from '../../components/PageHeader';
 import Seo from '../../components/Seo';
+import CentreHeroCard from '../../components/CentreHeroCard';
 import { DownloadIcon } from '../../components/icons';
 import antiRaggingCellPdf from '../../assets/studentlife/cells/Anti- Ragging Cell.pdf';
 import antiRaggingFormPdf from '../../assets/studentlife/cells/Anti-Ragging Undertaking Form.pdf';
@@ -25,10 +26,16 @@ export default function AntiRaggingCell() {
         title="Anti-Ragging Cell"
         description="The Anti-Ragging Cell at Christ College, Pune was established as per UGC regulations to maintain a ragging-free campus, with an Anti-Ragging Squad and regular awareness programmes."
       />
-      <PageHeader title="Anti-Ragging Cell" breadcrumbs={[{ label: 'Centres & Cells' }, { label: 'Anti-Ragging Cell' }]} />
+      <PageHeader breadcrumbs={[{ label: 'Centres & Cells' }, { label: 'Anti-Ragging Cell' }]} />
 
-      <section className="mx-auto max-w-[1200px] px-6 py-16">
-        <div className="max-w-3xl">
+      <CentreHeroCard
+        title="Anti-Ragging Cell"
+        tagline="UGC Compliant • Ragging-Free Campus"
+        monogram="ARC"
+      />
+
+      <section className="mx-auto max-w-[1200px] px-6 py-10 sm:py-12">
+        <div>
           <h2>About the Cell</h2>
           <p className="mt-4 text-cc-text-body">
             Ragging is a social evil causing an ill effect on the student community, with

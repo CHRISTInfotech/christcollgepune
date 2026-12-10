@@ -1,6 +1,6 @@
 import DepartmentTemplate from '../../components/DepartmentTemplate';
 import { CAMPUS_HERO_IMAGES } from '../../data/campusSpaces';
-import departmentBanner from '../../assets/images/3-academics-department-of-arts-ba-department-programme-page/department-banner.JPG';
+import departmentBanner from '../../assets/images/gallery/aspire-expo/1.jpg';
 import hodBijuSebastian from '../../assets/images/3-academics-department-of-arts-ba-department-programme-page/hod-biju-sebastian.png';
 import events from '../../assets/images/gallery/udaan-2026/1.jpg';
 import association from '../../assets/images/gallery/beyond-the-classroom-odyssey/1.jpg';
@@ -53,6 +53,7 @@ export default function DepartmentOfArtsPage() {
       departmentName="Department of Arts"
       breadcrumbs={[{ label: 'Department of Arts' }]}
       bannerImage={departmentBanner}
+      coursesBgImage={CAMPUS_HERO_IMAGES.mainBuilding}
       aboutFacility={{
         image: CAMPUS_HERO_IMAGES.seminarHall,
         title: 'Acoustic Seminar Hall',

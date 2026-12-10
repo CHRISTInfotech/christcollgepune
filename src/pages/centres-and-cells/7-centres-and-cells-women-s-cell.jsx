@@ -90,17 +90,17 @@ function AboutTab() {
   return (
     <>
       <h2>About the Cell</h2>
-      <p className="mt-4 max-w-3xl text-cc-text-body leading-relaxed">
+      <p className="mt-4 text-cc-text-body leading-relaxed">
         The Women’s Cell at Christ College strives to establish a strong foundation for gender
         sensitisation and promote an inclusive, safe, and equitable campus environment.
       </p>
-      <p className="mt-4 max-w-3xl text-cc-text-body leading-relaxed">
+      <p className="mt-4 text-cc-text-body leading-relaxed">
         The Cell endeavours to empower and guide female students and employees to recognise their
         potential, build confidence and establish their identity in an increasingly competitive
         environment. Comprising faculty members and student representatives, the Cell works towards
         fostering a gender-sensitive and inclusive community.
       </p>
-      <p className="mt-4 max-w-3xl text-cc-text-body leading-relaxed">
+      <p className="mt-4 text-cc-text-body leading-relaxed">
         Through a range of activities, awareness programmes and initiatives, the Women’s Cell
         seeks to promote women’s empowerment, encourage gender equality and create opportunities
         for the holistic development of women, both within and beyond the campus.
@@ -171,6 +171,8 @@ export default function WomensCell({ initialTab = 'about' }) {
       breadcrumbLabel="Women's Cell"
       breadcrumbSection="Centres & Cells"
       description="The Women's Cell at Christ College, Pune works towards women's empowerment and gender equality, fostering a safe, gender-sensitive campus for female students and staff — objectives, functions, members and activities."
+      tagline="Women's Safety, Equity & Empowerment"
+      logoMonogram="WC"
       initialTab={resolvedTab}
       tabs={[
         { key: 'about', label: 'About', render: () => <AboutTab /> },
