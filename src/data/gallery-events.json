@@ -216,6 +216,12 @@
     "photoCount": 8
   },
   {
+    "name": "Connect Initiative",
+    "slug": "connect-initiative",
+    "department": null,
+    "photoCount": 11
+  },
+  {
     "name": "Crescita 2023",
     "slug": "crescita-2023",
     "department": null,
@@ -226,6 +232,12 @@
     "slug": "cresita",
     "department": null,
     "photoCount": 6
+  },
+  {
+    "name": "Daksh'26",
+    "slug": "daksh-26",
+    "department": null,
+    "photoCount": 7
   },
   {
     "name": "DATA DRIVEN DECISION MAKING: THE ROLE OF MATHEMATICS AND STATISTICS IN COMPUTER SCIENCE",
@@ -280,6 +292,12 @@
     "slug": "disaster-management-workshop",
     "department": null,
     "photoCount": 5
+  },
+  {
+    "name": "Diwali Celebration 2026",
+    "slug": "diwali-celebration-2026",
+    "department": null,
+    "photoCount": 6
   },
   {
     "name": "Ecomania 2025",
@@ -372,6 +390,12 @@
     "photoCount": 5
   },
   {
+    "name": "Futureproof — AI Skilling Programme",
+    "slug": "futureproof-ai-skilling",
+    "department": null,
+    "photoCount": 7
+  },
+  {
     "name": "Garjana 2023",
     "slug": "garjana-2023",
     "department": null,
@@ -420,10 +444,22 @@
     "photoCount": 5
   },
   {
+    "name": "HIV/AIDS Awareness Rally",
+    "slug": "hiv-aids-awareness",
+    "department": null,
+    "photoCount": 7
+  },
+  {
     "name": "IELTS Training Session",
     "slug": "ielts-training-session",
     "department": "Arts",
     "photoCount": 8
+  },
+  {
+    "name": "Independence Day 2026",
+    "slug": "independence-day-2026",
+    "department": null,
+    "photoCount": 10
   },
   {
     "name": "Industrial Visit — Don Bosco Prafulta",
@@ -492,6 +528,12 @@
     "photoCount": 6
   },
   {
+    "name": "Investiture Ceremony 2026 (Student Council)",
+    "slug": "investiture-ceremony-2026",
+    "department": null,
+    "photoCount": 10
+  },
+  {
     "name": "Investor Awareness Session",
     "slug": "investor-awareness-session",
     "department": "Management",
@@ -502,6 +544,12 @@
     "slug": "joy-of-giving",
     "department": null,
     "photoCount": 10
+  },
+  {
+    "name": "Joy of Giving 2026",
+    "slug": "joy-of-giving-2026",
+    "department": null,
+    "photoCount": 4
   },
   {
     "name": "Leadership Training Workshop (Student Council)",
@@ -640,6 +688,12 @@
     "slug": "nss-raksha-bandhan",
     "department": null,
     "photoCount": 4
+  },
+  {
+    "name": "Quality Improvement Programme",
+    "slug": "quality-improvement-programme",
+    "department": null,
+    "photoCount": 6
   },
   {
     "name": "Quiztoria — The Quiz Club",
@@ -796,6 +850,12 @@
     "slug": "udaan-2026",
     "department": "Arts",
     "photoCount": 50
+  },
+  {
+    "name": "Welcome of Povamma",
+    "slug": "welcome-of-povamma",
+    "department": null,
+    "photoCount": 5
   },
   {
     "name": "Workshop on Gender Justice",

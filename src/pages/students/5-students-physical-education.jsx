@@ -5,9 +5,13 @@ import { UsersIcon, AwardIcon, CompassIcon, BookIcon, BuildingIcon, EnvelopeIcon
 import athleticsBanner from '../../assets/images/5-students-physical-education/athletics-banner.png';
 import dinupChandran from '../../assets/images/2-about-us-faculty/dinup-chandran.png';
 import sagarDhikale from '../../assets/images/2-about-us-faculty/sagar-dhikale.png';
-import basketballCourts from '../../assets/studentlife/sports/basketball.png';
 import cricketGround from '../../assets/studentlife/sports/cricket.png';
-import footballGround from '../../assets/studentlife/sports/football.jpg';
+import basketballCourtPhoto from '../../assets/studentlife/sports/basketball-court.jpg';
+import footballGroundPhoto from '../../assets/studentlife/sports/football-ground.jpg';
+import volleyballCourtPhoto from '../../assets/studentlife/sports/volleyball-court.jpg';
+import cricketNetsPhoto from '../../assets/studentlife/sports/cricket-nets.jpg';
+import changingRoomPhoto from '../../assets/studentlife/sports/changing-room.jpg';
+import equipmentRoomPhoto from '../../assets/studentlife/sports/equipment-room.jpg';
 import achievementsPdf from '../../assets/studentlife/sports/Achievements-Overview (2)_compressed.pdf';
 import { CAMPUS_HERO_IMAGES } from '../../data/campusSpaces';
 
@@ -71,12 +75,14 @@ const ACTIVITIES = [
 ];
 
 const FACILITIES = [
-  { id: 'sports-basketball', title: 'Basketball Courts', tag: 'Court Sports', image: basketballCourts },
+  { id: 'sports-basketball', title: 'Basketball Courts', tag: 'Court Sports', image: basketballCourtPhoto },
   { id: 'sports-cricket', title: 'Cricket Ground', tag: 'Pitch & Match', image: cricketGround },
-  { id: 'sports-football', title: 'Football Ground', tag: 'Varsity Turf', image: footballGround },
-  { id: 'sports-volleyball', title: 'Volleyball Court', tag: 'Team Sports', image: CAMPUS_HERO_IMAGES.volleyballCourt },
-  { id: 'sports-nets', title: 'Cricket Practice Nets', tag: 'Training Nets', image: CAMPUS_HERO_IMAGES.cricketNets },
+  { id: 'sports-football', title: 'Football Ground', tag: 'Varsity Turf', image: footballGroundPhoto },
+  { id: 'sports-volleyball', title: 'Volleyball Court', tag: 'Team Sports', image: volleyballCourtPhoto },
+  { id: 'sports-nets', title: 'Cricket Practice Nets', tag: 'Training Nets', image: cricketNetsPhoto },
   { id: 'sports-field', title: 'Turf & Athletic Field', tag: 'Outdoor Field', image: CAMPUS_HERO_IMAGES.footballGround },
+  { id: 'sports-changing-room', title: 'Changing Rooms', tag: 'Player Facilities', image: changingRoomPhoto },
+  { id: 'sports-equipment-room', title: 'Sports Equipment Room', tag: 'Gear & Kit Storage', image: equipmentRoomPhoto },
 ];
 
 const TEAM_ACHIEVEMENTS = [

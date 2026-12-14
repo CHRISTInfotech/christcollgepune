@@ -23,18 +23,55 @@ import leadership3 from '../assets/images/gallery/leadership-training-workshop/3
 import leadership4 from '../assets/images/gallery/leadership-training-workshop/4.jpg';
 import leadership5 from '../assets/images/gallery/leadership-training-workshop/5.jpg';
 import leadership6 from '../assets/images/gallery/leadership-training-workshop/6.jpg';
+import investiture1 from '../assets/images/gallery/investiture-ceremony-2026/1.jpg';
+import investiture2 from '../assets/images/gallery/investiture-ceremony-2026/2.jpg';
+import investiture3 from '../assets/images/gallery/investiture-ceremony-2026/3.jpg';
+import investiture4 from '../assets/images/gallery/investiture-ceremony-2026/4.jpg';
+import investiture5 from '../assets/images/gallery/investiture-ceremony-2026/5.jpg';
+import investiture6 from '../assets/images/gallery/investiture-ceremony-2026/6.jpg';
+import investiture7 from '../assets/images/gallery/investiture-ceremony-2026/7.jpg';
+import investiture8 from '../assets/images/gallery/investiture-ceremony-2026/8.jpg';
+import investiture9 from '../assets/images/gallery/investiture-ceremony-2026/9.jpg';
+import investiture10 from '../assets/images/gallery/investiture-ceremony-2026/10.jpg';
+import independenceDay1 from '../assets/images/gallery/independence-day-2026/1.jpg';
+import independenceDay2 from '../assets/images/gallery/independence-day-2026/2.jpg';
+import independenceDay3 from '../assets/images/gallery/independence-day-2026/3.jpg';
+import independenceDay4 from '../assets/images/gallery/independence-day-2026/4.jpg';
+import independenceDay5 from '../assets/images/gallery/independence-day-2026/5.jpg';
+import independenceDay6 from '../assets/images/gallery/independence-day-2026/6.jpg';
+import independenceDay7 from '../assets/images/gallery/independence-day-2026/7.jpg';
+import independenceDay8 from '../assets/images/gallery/independence-day-2026/8.jpg';
+import independenceDay9 from '../assets/images/gallery/independence-day-2026/9.jpg';
+import independenceDay10 from '../assets/images/gallery/independence-day-2026/10.jpg';
+import joyOfGiving1 from '../assets/images/gallery/joy-of-giving-2026/1.jpg';
+import joyOfGiving2 from '../assets/images/gallery/joy-of-giving-2026/2.jpg';
+import joyOfGiving3 from '../assets/images/gallery/joy-of-giving-2026/3.jpg';
+import joyOfGiving4 from '../assets/images/gallery/joy-of-giving-2026/4.jpg';
+import daksh1 from '../assets/images/gallery/daksh-26/1.jpg';
+import daksh2 from '../assets/images/gallery/daksh-26/2.jpg';
+import daksh3 from '../assets/images/gallery/daksh-26/3.jpg';
+import daksh4 from '../assets/images/gallery/daksh-26/4.jpg';
+import daksh5 from '../assets/images/gallery/daksh-26/5.jpg';
+import daksh6 from '../assets/images/gallery/daksh-26/6.jpg';
+import daksh7 from '../assets/images/gallery/daksh-26/7.jpg';
 
 const CRESITA_IMAGES = [cresita1, cresita2, cresita3, cresita4, cresita5, cresita6];
 const TEACHERS_DAY_IMAGES = [teachersDay1, teachersDay2, teachersDay3, teachersDay4, teachersDay5, teachersDay6];
 const LEADERSHIP_IMAGES = [leadership1, leadership2, leadership3, leadership4, leadership5, leadership6];
+const INVESTITURE_IMAGES = [investiture1, investiture2, investiture3, investiture4, investiture5, investiture6, investiture7, investiture8, investiture9, investiture10];
+const INDEPENDENCE_DAY_IMAGES = [independenceDay1, independenceDay2, independenceDay3, independenceDay4, independenceDay5, independenceDay6, independenceDay7, independenceDay8, independenceDay9, independenceDay10];
+const JOY_OF_GIVING_IMAGES = [joyOfGiving1, joyOfGiving2, joyOfGiving3, joyOfGiving4];
+const DAKSH_IMAGES = [daksh1, daksh2, daksh3, daksh4, daksh5, daksh6, daksh7];
 
 const ACTIVITIES = [
   {
     name: 'Investiture Ceremony',
+    images: INVESTITURE_IMAGES,
     description: 'The formal ceremony marking the formation of the new Student Council, where incoming members take charge from the outgoing council for the academic year.',
   },
   {
     name: 'Independence Day',
+    images: INDEPENDENCE_DAY_IMAGES,
     description: 'The Student Council organises the Independence Day flag-hoisting and cultural programme on campus, marking the occasion with patriotic fervour.',
   },
   {
@@ -54,10 +91,12 @@ const ACTIVITIES = [
   },
   {
     name: 'Joy of Giving',
+    images: JOY_OF_GIVING_IMAGES,
     description: 'A charity drive organised by the Student Council collecting essentials and contributions for underprivileged communities, encouraging students towards social responsibility.',
   },
   {
     name: 'Daksh',
+    images: DAKSH_IMAGES,
     description: 'A Student Council initiative aimed at skill-building and student development, organised on campus for the student community.',
   },
   {

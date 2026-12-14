@@ -1,9 +1,10 @@
 import TabbedContentPage from '../../components/TabbedContentPage';
 import ImageCarousel from '../../components/ImageCarousel';
 import CentreVisionMission from '../../components/CentreVisionMission';
-import { AwardIcon, CompassIcon, UsersIcon } from '../../components/icons';
+import { AwardIcon, CompassIcon, UsersIcon, DownloadIcon } from '../../components/icons';
 import scholarshipLogo from '../../assets/centres/thumbs/scholarship_support_cell.jpg';
 import teamPhoto from '../../assets/images/7-centres-and-cells-scholarship-support-cell/team.jpg';
+import sppuCircularPdf from '../../assets/studentlife/cells/SPPU Scholarships Circular.pdf';
 import achieversSpotlight1 from '../../assets/images/gallery/achievers-spotlight-2026/1.jpg';
 import achieversSpotlight2 from '../../assets/images/gallery/achievers-spotlight-2026/2.jpg';
 import achieversSpotlight3 from '../../assets/images/gallery/achievers-spotlight-2026/3.jpg';
@@ -40,20 +41,36 @@ const SCHEMES = [
 ];
 
 const TEAM = [
-  { name: 'Ms Angeline Peter', role: 'Coordinator' },
-  { name: 'Mrs Preeti Brahmane', role: 'Member' },
-  { name: 'Mrs Rasila Walhekar', role: 'Member' },
-  { name: 'Mrs Seema Mane', role: 'Member' },
-  { name: 'Mr Sudhir Sawant', role: 'Member' },
+  { name: 'Ms Angeline Peter', role: 'Coordinator', department: 'Commerce' },
+  { name: 'Mrs Preeti Brahmane', role: 'Member', department: 'Management' },
+  { name: 'Mrs Rasila Walhekar', role: 'Member', department: 'Science' },
+  { name: 'Mrs Seema Mane', role: 'Member', department: 'Arts' },
+  { name: 'Mr Sudhir Sawant', role: 'Member', department: 'Administration' },
 ];
+
+function DocumentCard({ name, file }) {
+  return (
+    <a
+      href={file}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="mt-4 flex max-w-sm items-center gap-4 rounded-cc-lg border border-cc-gray-200 bg-cc-bg-surface p-5 transition-colors hover:border-cc-primary"
+    >
+      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-cc-primary/10 text-cc-primary">
+        <DownloadIcon width={20} height={20} />
+      </span>
+      <span>
+        <span className="block font-semibold text-cc-text-heading">{name}</span>
+        <span className="block text-sm text-cc-text-muted-light">View / Download PDF</span>
+      </span>
+    </a>
+  );
+}
 
 function HomeTab() {
   return (
     <>
-      <span className="inline-block rounded-full bg-cc-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-cc-primary">
-        Scholarships &bull; Financial Assistance &bull; Student Support
-      </span>
-      <h2 className="mt-2">About the Cell</h2>
+      <h2>About the Cell</h2>
       <p className="mt-4 text-cc-text-body leading-relaxed">
         The <strong>Scholarship Support Cell</strong> of Christ College Pune has been consistently
         working towards creating awareness about scholarships, financial assistance schemes, and
@@ -87,6 +104,8 @@ function HomeTab() {
             </div>
           ))}
         </div>
+
+        <DocumentCard name="SPPU Scholarships Circular" file={sppuCircularPdf} />
       </div>
 
       <div className="mt-8 rounded-2xl border border-cc-gray-200 bg-cc-bg-surface p-6 shadow-cc-sm sm:p-8">
@@ -109,7 +128,10 @@ function HomeTab() {
                 key={member.name}
                 className="flex items-center justify-between rounded-xl border border-cc-gray-100 bg-slate-50/70 p-4 text-sm"
               >
-                <span className="font-semibold text-cc-text-heading">{member.name}</span>
+                <span>
+                  <span className="block font-semibold text-cc-text-heading">{member.name}</span>
+                  <span className="block text-xs text-cc-text-muted-light">{member.department}</span>
+                </span>
                 <span className="text-xs font-semibold uppercase tracking-wide text-cc-primary">{member.role}</span>
               </li>
             ))}
