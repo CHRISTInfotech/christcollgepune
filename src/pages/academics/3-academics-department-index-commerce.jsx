@@ -11,7 +11,7 @@ export default function DepartmentIndexCommerce() {
     <>
       <Seo
         title="Commerce"
-        description="Overview of the Department of Commerce at Christ College, Pune, offering the three-year B.Com programme, with testimonials from B.Com graduates."
+        description="Overview of the Department of Commerce at Christ College, Pune, offering the three / four-year B.Com programme, with testimonials from B.Com graduates."
       />
       <PageHeader title="Department of Commerce" breadcrumbs={[{ label: 'Department of Commerce' }]} />
 
@@ -25,7 +25,7 @@ export default function DepartmentIndexCommerce() {
           <div>
             <h2>Department of Commerce</h2>
             <p className="mt-4 text-cc-text-body">
-              The Department of Commerce offers the BCom (Bachelor of Commerce), a three-year
+              The Department of Commerce offers the BCom (Bachelor of Commerce), a three / four-year
               undergraduate programme at Christ College, Pune.
             </p>
             <a

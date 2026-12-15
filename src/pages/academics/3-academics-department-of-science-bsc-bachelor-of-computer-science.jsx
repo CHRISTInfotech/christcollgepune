@@ -53,7 +53,7 @@ export default function BscBachelorOfComputerScience() {
     <>
       <Seo
         title="BSc (Bachelor of Computer Science)"
-        description="BSc (Bachelor of Computer Science) at Christ College, Pune is a 4-year, 8-semester full-time programme covering software development, software testing, operating systems and Java programming, preparing students for careers in development, networking and analytics."
+        description="BSc (Bachelor of Computer Science) at Christ College, Pune is a 3 / 4-year, 6 / 8-semester full-time programme covering software development, software testing, operating systems and Java programming, preparing students for careers in development, networking and analytics."
       />
       <PageHeader
         breadcrumbs={[{ label: 'Department of Science', path: '/academics/department-of-science/department-page' }, { label: 'BSc (Bachelor of Computer Science)' }]}
@@ -130,11 +130,11 @@ export default function BscBachelorOfComputerScience() {
               <dl className="mt-4 flex flex-col divide-y divide-cc-gray-200">
                 <div className="py-3 first:pt-0">
                   <dt className="text-xs uppercase tracking-wide text-cc-text-muted-light">Duration</dt>
-                  <dd className="mt-1 text-sm font-medium text-cc-text-heading">4 Years, Full-Time</dd>
+                  <dd className="mt-1 text-sm font-medium text-cc-text-heading">3 / 4 Years, Full-Time</dd>
                 </div>
                 <div className="py-3 last:pb-0">
                   <dt className="text-xs uppercase tracking-wide text-cc-text-muted-light">Structure</dt>
-                  <dd className="mt-1 text-sm font-medium text-cc-text-heading">8 Semesters</dd>
+                  <dd className="mt-1 text-sm font-medium text-cc-text-heading">6 / 8 Semesters</dd>
                 </div>
               </dl>
             </div>

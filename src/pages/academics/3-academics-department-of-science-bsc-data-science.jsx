@@ -46,7 +46,7 @@ export default function BscDataScience() {
     <>
       <Seo
         title="BSc (Data Science)"
-        description="BSc (Data Science) at Christ College, Pune is a 4-year, 8-semester undergraduate programme focused on data analytics, machine learning, and statistical modelling, preparing students to become data-driven decision-makers."
+        description="BSc (Data Science) at Christ College, Pune is a 3 / 4-year, 6 / 8-semester undergraduate programme focused on data analytics, machine learning, and statistical modelling, preparing students to become data-driven decision-makers."
       />
       <PageHeader
         breadcrumbs={[
@@ -78,7 +78,7 @@ export default function BscDataScience() {
               Programme Overview
             </h2>
             <p className="mt-4 text-cc-text-body leading-relaxed">
-              BSc (Data Science) is a four-year undergraduate programme focused on data analytics,
+              BSc (Data Science) is a three / four-year undergraduate programme focused on data analytics,
               machine learning, and statistical modelling. It equips students to become data-driven
               decision-makers in industries such as finance, retail, technology, and healthcare.
             </p>
@@ -134,11 +134,11 @@ export default function BscDataScience() {
               <dl className="mt-4 flex flex-col divide-y divide-cc-gray-200">
                 <div className="py-3 first:pt-0">
                   <dt className="text-xs uppercase tracking-wide text-cc-text-muted-light">Duration</dt>
-                  <dd className="mt-1 text-sm font-medium text-cc-text-heading">4 Years, Full-Time</dd>
+                  <dd className="mt-1 text-sm font-medium text-cc-text-heading">3 / 4 Years, Full-Time</dd>
                 </div>
                 <div className="py-3 last:pb-0">
                   <dt className="text-xs uppercase tracking-wide text-cc-text-muted-light">Structure</dt>
-                  <dd className="mt-1 text-sm font-medium text-cc-text-heading">8 Semesters (NEP Aligned)</dd>
+                  <dd className="mt-1 text-sm font-medium text-cc-text-heading">6 / 8 Semesters (NEP Aligned)</dd>
                 </div>
               </dl>
             </div>
